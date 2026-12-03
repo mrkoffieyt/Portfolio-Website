@@ -1,0 +1,231 @@
+.contact-grid {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.contact-details {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+}
+
+.contact-details dl {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.35rem 0 0;
+}
+
+.contact-details dl > div {
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+}
+
+.contact-details dt {
+    margin-bottom: 0.15rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.contact-details dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.contact-details dd a {
+    color: var(--teal-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.contact-grid form {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.contact-grid label {
+    margin-top: 0.4rem;
+    color: var(--navy);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.contact-grid input,
+.contact-grid textarea {
+    width: 100%;
+    min-height: 2.8rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+}
+
+.contact-grid textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.contact-grid form .button {
+    justify-self: start;
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+
+.form-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.77rem;
+}
+
+@media (min-width: 42rem) {
+    .contact-grid {
+        grid-template-columns: minmax(0, 0.85fr) minmax(20rem, 1.15fr);
+        gap: 1.5rem;
+    }
+
+    .contact-grid .info-panel {
+        padding: 1.5rem;
+    }
+}
+
+.contact-hero {
+    padding-block: 2.5rem;
+}
+
+.contact-hero > .container > p:not(.micro-label) {
+    max-width: 38rem;
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.contact-hero h1 {
+    font-size: clamp(2.7rem, 6vw, 4.6rem);
+}
+
+.contact-content {
+    padding-block: 2.5rem 4rem;
+}
+
+.contact-direct {
+    padding-top: 0.4rem;
+}
+
+.contact-direct h2,
+.contact-form h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.35rem;
+}
+
+.contact-direct > p:not(.status-label) {
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+.contact-direct .status-label {
+    margin-bottom: 0.75rem;
+}
+
+.contact-item {
+    display: grid;
+    gap: 0.12rem;
+    margin-top: 1rem;
+}
+
+.contact-item .micro-label {
+    margin-bottom: 0.1rem;
+}
+
+.contact-item a,
+.contact-item strong {
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a span {
+    color: var(--teal-dark);
+}
+
+.contact-item small {
+    color: var(--muted);
+    font-size: 0.58rem;
+}
+
+.contact-direct blockquote {
+    margin: 1.2rem 0 0;
+    padding: 0.85rem;
+    background: #eff7f6;
+    color: var(--navy);
+    font-size: 0.72rem;
+}
+
+.contact-direct cite {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--teal-dark);
+    font-size: 0.61rem;
+    font-style: normal;
+}
+
+.contact-form {
+    display: grid;
+    padding: 1rem;
+    background: #edf6f5;
+}
+
+.contact-form .form-label {
+    margin: 0.45rem 0 0.22rem;
+    color: #425b60;
+    font-size: 0.62rem;
+    font-weight: 600;
+}
+
+.contact-form .form-control {
+    min-height: 2.25rem;
+    padding: 0.55rem 0.65rem;
+    border-color: #dfe9e8;
+    border-radius: 0.25rem;
+    background: var(--white);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.65rem;
+    box-shadow: none;
+}
+
+.contact-form textarea.form-control {
+    min-height: 5rem;
+}
+
+.contact-form .form-control:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 0.15rem rgb(22 156 156 / 16%);
+}
+
+.contact-form .button {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 0.8rem;
+}
+
+.form-note {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: 0.55rem;
+}
+
+@media (min-width: 48rem) {
+    .contact-hero {
+        padding-block: 3rem;
+    }
+
+    .contact-form {
+        padding: 1.35rem;
+    }
+}

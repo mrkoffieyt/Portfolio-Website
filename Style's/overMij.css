@@ -1,0 +1,251 @@
+.about-hero {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.about-hero .page-intro {
+    margin-bottom: 0;
+}
+
+.about-photo {
+    width: min(100%, 22rem);
+    max-height: 27rem;
+    justify-self: center;
+    border-radius: 0.9rem;
+    object-fit: cover;
+    object-position: center 32%;
+}
+
+.about-study {
+    max-width: 57rem;
+}
+
+@media (min-width: 42rem) {
+    .about-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.65fr);
+        gap: 3rem;
+    }
+
+    .about-photo {
+        width: min(100%, 20rem);
+    }
+}
+
+.about-hero {
+    display: block;
+    padding-block: 2.5rem 3.2rem;
+    background: linear-gradient(110deg, #f7fbfa 0%, #eaf5f4 55%, #e5f3f2 100%);
+}
+
+.about-hero h1 span,
+.experience-hero h1 span,
+.projects-hero h1 span,
+.contact-hero h1 span {
+    color: var(--teal-dark);
+}
+
+.about-intro-row {
+    margin-top: 1.5rem;
+}
+
+.about-photo-card {
+    position: relative;
+    width: min(100%, 22rem);
+    height: 23rem;
+    margin: 0 auto;
+    padding: 0.3rem;
+    overflow: hidden;
+    border: 2px solid var(--teal);
+    border-radius: 0.55rem;
+    background: #d8eaea;
+}
+
+.about-photo-card > img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0.3rem;
+    object-fit: cover;
+    object-position: center 36%;
+}
+
+.about-photo-card figcaption {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    background: #fff;
+    color: var(--navy);
+    font-size: 0.7rem;
+}
+
+.about-photo-card figcaption span {
+    color: var(--muted);
+    font-size: 0.56rem;
+}
+
+.about-biography h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+}
+
+.about-biography p {
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.bio-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-block: 1rem;
+}
+
+.bio-facts div {
+    display: grid;
+    gap: 0.18rem;
+}
+
+.bio-facts span,
+.goal-note > span {
+    color: #117b82;
+    font-size: 0.52rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.bio-facts strong {
+    color: var(--navy);
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.goal-note {
+    padding: 0.8rem 1rem;
+    border-radius: 0.25rem;
+    background: #deefee;
+}
+
+.goal-note p {
+    margin: 0.25rem 0 0;
+    color: var(--navy);
+    font-size: 0.68rem;
+}
+
+.toolkit-section {
+    padding-block: 3.5rem 4rem;
+}
+
+.toolkit-intro {
+    margin-bottom: 1.4rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.skill-bars {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.skill-row > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+    color: var(--ink);
+    font-size: 0.65rem;
+}
+
+.skill-row strong {
+    font-size: 0.58rem;
+    font-weight: 600;
+}
+
+.skill-track {
+    height: 0.2rem;
+    overflow: hidden;
+    background: #e6eeee;
+}
+
+.skill-track span {
+    display: block;
+    height: 100%;
+    background: var(--teal);
+}
+
+.skill-92 {
+    width: 92%;
+}
+
+.skill-85 {
+    width: 85%;
+}
+
+.skill-80 {
+    width: 80%;
+}
+
+.skill-78 {
+    width: 78%;
+}
+
+.offscreen-card {
+    height: 100%;
+    padding: 1.2rem;
+    border-radius: 0.3rem;
+    background: #eef7f6;
+}
+
+.offscreen-card h2 {
+    font-size: 1.35rem;
+}
+
+.offscreen-card > p:not(.micro-label) {
+    color: var(--muted);
+    font-size: 0.68rem;
+}
+
+.offscreen-card ol {
+    display: grid;
+    gap: 0.7rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.offscreen-card li {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.offscreen-card li span {
+    color: var(--navy);
+    font-size: 0.64rem;
+    font-weight: 700;
+}
+
+.offscreen-card li small {
+    color: var(--muted);
+    font-size: 0.59rem;
+}
+
+@media (max-width: 47.99rem) {
+    .about-hero {
+        padding-block: 2rem;
+    }
+
+    .about-hero h1 {
+        margin-bottom: 1rem;
+    }
+
+    .about-photo-card {
+        height: 21rem;
+    }
+
+    .toolkit-section {
+        padding-block: 2.5rem;
+    }
+}

@@ -1,0 +1,129 @@
+/* Basisstijlen voor mobiel (mobile-first) */
+.projects-page {
+    padding-block: 0 2.5rem;
+}
+
+.projects-hero {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    margin: 0 0 1.5rem;
+    padding: 2.25rem 0 1.5rem;
+    background: linear-gradient(110deg, #f7fbfa 0%, #eaf5f4 55%, #e5f3f2 100%);
+    box-shadow: 0 0 0 100vmax #e5f3f2;
+    clip-path: inset(0 -100vmax);
+}
+
+.projects-hero h1 {
+    font-size: clamp(2.1rem, 8vw, 3.2rem);
+    line-height: 1.08;
+}
+
+.projects-hero h1 span {
+    color: var(--teal-dark);
+}
+
+.projects-hero > p:not(.micro-label) {
+    max-width: 100%;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+}
+
+.filter-chip {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #dfe9e8;
+    border-radius: 0.25rem;
+    color: #526a6f;
+    font-size: 0.75rem;
+}
+
+.filter-chip.active {
+    border-color: #e5f3f2;
+    background: #e5f3f2;
+    color: var(--navy);
+}
+
+.portfolio-grid .card {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.portfolio-grid .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.portfolio-grid .card-title a {
+    color: inherit;
+}
+
+.portfolio-grid .card-title span {
+    color: var(--teal-dark);
+}
+
+.portfolio-grid .project-preview {
+    aspect-ratio: 16 / 9;
+    padding: 0.75rem;
+    background: #158e88;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.portfolio-grid .preview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.35rem;
+    background: var(--white);
+    display: block;
+}
+
+.projects-page > .closing-cta {
+    margin: 3rem 0 -2.5rem;
+    box-shadow: 0 0 0 100vmax var(--navy);
+    clip-path: inset(0 -100vmax);
+}
+
+.projects-page .closing-inner {
+    padding-inline: 0;
+}
+
+/* Tablet en groter (vanaf 48rem / 768px) */
+@media (min-width: 48rem) {
+    .projects-page {
+        padding-block: 0 4rem;
+    }
+
+    .projects-hero {
+        margin-bottom: 2rem;
+        padding: 3.25rem 0 2.5rem;
+    }
+
+    .projects-hero > p:not(.micro-label) {
+        max-width: 40rem;
+        font-size: 0.95rem;
+    }
+
+    .portfolio-grid .project-preview {
+        padding: 0.9rem;
+    }
+
+    .projects-page > .closing-cta {
+        margin: 4rem 0 -4rem;
+    }
+}
+
+/* Desktop (vanaf 64rem / 1024px) */
+@media (min-width: 64rem) {
+    .projects-hero h1 {
+        font-size: clamp(2.7rem, 5vw, 4.7rem);
+    }
+}

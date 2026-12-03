@@ -1,0 +1,40 @@
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--teal-dark);
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.game-cover {
+    margin: 0;
+}
+
+.game-cover .detail-image {
+    border-radius: 0.8rem;
+    box-shadow: var(--shadow);
+}
+
+.game-video {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.game-video video {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0.55rem;
+    background: var(--navy);
+}
+
+@media (min-width: 42rem) {
+    .game-video {
+        grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+        align-items: center;
+        gap: 2rem;
+        margin-top: 2rem;
+        padding: 1.5rem;
+    }
+}
