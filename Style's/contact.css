@@ -34,7 +34,7 @@
 }
 
 .contact-details dd a {
-    color: var(--teal-dark);
+    color: var(--mc-cyan-glow);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
 }
@@ -47,7 +47,7 @@
 
 .contact-grid label {
     margin-top: 0.4rem;
-    color: var(--navy);
+    color: var(--text-main);
     font-size: 0.88rem;
     font-weight: 700;
 }
@@ -59,7 +59,7 @@
     padding: 0.7rem 0.8rem;
     border: 1px solid var(--line);
     border-radius: 0.4rem;
-    background: var(--paper);
+    background: var(--surface-card);
     color: var(--ink);
     font: inherit;
 }
@@ -94,6 +94,8 @@
 
 .contact-hero {
     padding-block: 2.5rem;
+    background: linear-gradient(125deg, rgba(11, 20, 34, 0.94) 0%, rgba(15, 36, 48, 0.88) 60%, rgba(10, 17, 29, 0.94) 100%);
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .contact-hero > .container > p:not(.micro-label) {
@@ -142,7 +144,7 @@
 
 .contact-item a,
 .contact-item strong {
-    color: var(--navy);
+    color: var(--text-main);
     font-size: 0.72rem;
     font-weight: 700;
     text-decoration: none;
@@ -150,7 +152,7 @@
 }
 
 .contact-item a span {
-    color: var(--teal-dark);
+    color: var(--mc-cyan-glow);
 }
 
 .contact-item small {
@@ -161,15 +163,16 @@
 .contact-direct blockquote {
     margin: 1.2rem 0 0;
     padding: 0.85rem;
-    background: #eff7f6;
-    color: var(--navy);
+    border: 1px solid var(--border-subtle);
+    background: var(--mc-cyan-soft);
+    color: var(--text-main);
     font-size: 0.72rem;
 }
 
 .contact-direct cite {
     display: block;
     margin-top: 0.4rem;
-    color: var(--teal-dark);
+    color: var(--mc-cyan-glow);
     font-size: 0.61rem;
     font-style: normal;
 }
@@ -177,12 +180,13 @@
 .contact-form {
     display: grid;
     padding: 1rem;
-    background: #edf6f5;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-card);
 }
 
 .contact-form .form-label {
     margin: 0.45rem 0 0.22rem;
-    color: #425b60;
+    color: var(--text-soft);
     font-size: 0.62rem;
     font-weight: 600;
 }
@@ -190,9 +194,9 @@
 .contact-form .form-control {
     min-height: 2.25rem;
     padding: 0.55rem 0.65rem;
-    border-color: #dfe9e8;
+    border-color: var(--border-subtle);
     border-radius: 0.25rem;
-    background: var(--white);
+    background: rgba(7, 13, 24, 0.85);
     color: var(--ink);
     font-family: inherit;
     font-size: 0.65rem;
@@ -204,8 +208,8 @@
 }
 
 .contact-form .form-control:focus {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 0.15rem rgb(22 156 156 / 16%);
+    border-color: var(--mc-cyan-glow);
+    box-shadow: 0 0 0 0.15rem rgba(108, 229, 238, 0.2);
 }
 
 .contact-form .button {

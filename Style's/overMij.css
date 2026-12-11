@@ -13,6 +13,7 @@
     max-height: 27rem;
     justify-self: center;
     border-radius: 0.9rem;
+    border: 2px solid var(--mc-cyan);
     object-fit: cover;
     object-position: center 32%;
 }
@@ -35,14 +36,15 @@
 .about-hero {
     display: block;
     padding-block: 2.5rem 3.2rem;
-    background: linear-gradient(110deg, #f7fbfa 0%, #eaf5f4 55%, #e5f3f2 100%);
+    background: linear-gradient(125deg, rgba(11, 20, 34, 0.94) 0%, rgba(15, 36, 48, 0.88) 60%, rgba(10, 17, 29, 0.94) 100%);
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .about-hero h1 span,
 .experience-hero h1 span,
 .projects-hero h1 span,
 .contact-hero h1 span {
-    color: var(--teal-dark);
+    color: var(--mc-cyan-glow);
 }
 
 .about-intro-row {
@@ -56,9 +58,9 @@
     margin: 0 auto;
     padding: 0.3rem;
     overflow: hidden;
-    border: 2px solid var(--teal);
+    border: 2px solid var(--mc-cyan);
     border-radius: 0.55rem;
-    background: #d8eaea;
+    background: var(--surface-card);
 }
 
 .about-photo-card > img {
@@ -78,8 +80,9 @@
     gap: 0.15rem;
     margin: 0;
     padding: 0.65rem 0.75rem;
-    background: #fff;
-    color: var(--navy);
+    border: 1px solid var(--border-subtle);
+    background: rgba(9, 15, 27, 0.94);
+    color: var(--text-main);
     font-size: 0.7rem;
 }
 
@@ -111,7 +114,7 @@
 
 .bio-facts span,
 .goal-note > span {
-    color: #117b82;
+    color: var(--mc-cyan-glow);
     font-size: 0.52rem;
     font-weight: 700;
     letter-spacing: 0.07em;
@@ -119,20 +122,21 @@
 }
 
 .bio-facts strong {
-    color: var(--navy);
+    color: var(--text-main);
     font-size: 0.68rem;
     font-weight: 600;
 }
 
 .goal-note {
     padding: 0.8rem 1rem;
+    border: 1px solid var(--border-subtle);
     border-radius: 0.25rem;
-    background: #deefee;
+    background: var(--mc-cyan-soft);
 }
 
 .goal-note p {
     margin: 0.25rem 0 0;
-    color: var(--navy);
+    color: var(--text-main);
     font-size: 0.68rem;
 }
 
@@ -167,13 +171,13 @@
 .skill-track {
     height: 0.2rem;
     overflow: hidden;
-    background: #e6eeee;
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .skill-track span {
     display: block;
     height: 100%;
-    background: var(--teal);
+    background: var(--mc-cyan-bright);
 }
 
 .skill-92 {
@@ -195,8 +199,9 @@
 .offscreen-card {
     height: 100%;
     padding: 1.2rem;
+    border: 1px solid var(--border-subtle);
     border-radius: 0.3rem;
-    background: #eef7f6;
+    background: var(--surface-card);
 }
 
 .offscreen-card h2 {
@@ -222,7 +227,7 @@
 }
 
 .offscreen-card li span {
-    color: var(--navy);
+    color: var(--text-main);
     font-size: 0.64rem;
     font-weight: 700;
 }

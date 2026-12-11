@@ -29,7 +29,7 @@
     aspect-ratio: 1;
     border: 3px solid var(--paper);
     border-radius: 50%;
-    background: var(--teal);
+    background: var(--mc-cyan-glow);
     content: "";
 }
 
@@ -41,7 +41,7 @@
 .timeline-date {
     display: inline-block;
     margin-bottom: 0.35rem;
-    color: var(--teal-dark);
+    color: var(--mc-cyan-glow);
     font-size: 0.78rem;
     font-weight: 800;
 }
@@ -61,7 +61,7 @@
 }
 
 .skill-list li::marker {
-    color: var(--teal-dark);
+    color: var(--mc-cyan-glow);
 }
 
 @media (min-width: 42rem) {
@@ -72,7 +72,8 @@
 }
 
 .experience-hero {
-    background: linear-gradient(110deg, #f7fbfa 0%, #eaf5f4 55%, #e5f3f2 100%);
+    background: linear-gradient(125deg, rgba(11, 20, 34, 0.94) 0%, rgba(15, 36, 48, 0.88) 60%, rgba(10, 17, 29, 0.94) 100%);
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .experience-hero-inner {
@@ -82,7 +83,7 @@
 }
 
 .experience-hero h1 span {
-    color: var(--teal-dark);
+    color: var(--mc-cyan-glow);
 }
 
 .experience-hero-inner > p:not(.micro-label) {
@@ -105,11 +106,13 @@
 .strength-card {
     margin-bottom: 0.65rem;
     padding: 0.9rem;
-    background: #eff7f6;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-card);
 }
 
 .education-card.current {
-    background: #deefee;
+    border-color: var(--border-glow);
+    background: var(--mc-cyan-soft);
 }
 
 .education-card .timeline-date {
@@ -137,7 +140,7 @@
 }
 
 .strength-card {
-    background: #eaf5f4;
+    background: var(--surface-card);
 }
 
 .strength-card ol {
@@ -156,7 +159,7 @@
 }
 
 .strength-card li span {
-    color: #117b82;
+    color: var(--mc-cyan-glow);
 }
 
 .career-list {
@@ -167,7 +170,7 @@
 
 .career-list li {
     padding: 0 0 1rem;
-    border-bottom: 1px solid #e6eeed;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .career-list li + li {
@@ -185,7 +188,7 @@
 .career-list strong {
     display: block;
     margin-bottom: 0.3rem;
-    color: #4a6368;
+    color: var(--text-soft);
     font-size: 0.65rem;
     font-weight: 600;
 }
