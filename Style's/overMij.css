@@ -1,3 +1,7 @@
+main {
+    padding: 0 0 3rem;
+}
+
 .about-hero {
     display: grid;
     gap: 1.5rem;
@@ -38,6 +42,10 @@
     padding-block: 2.5rem 3.2rem;
     background: linear-gradient(125deg, rgba(11, 20, 34, 0.94) 0%, rgba(15, 36, 48, 0.88) 60%, rgba(10, 17, 29, 0.94) 100%);
     border-bottom: 1px solid var(--border-subtle);
+}
+
+:root[data-theme="light"] .about-hero {
+    background: linear-gradient(125deg, #ffffff 0%, #eef6f7 65%, #ffffff 100%);
 }
 
 .about-hero h1 span,
@@ -84,6 +92,10 @@
     background: rgba(9, 15, 27, 0.94);
     color: var(--text-main);
     font-size: 0.7rem;
+}
+
+:root[data-theme="light"] .about-photo-card figcaption {
+    background: rgba(255, 255, 255, 0.96);
 }
 
 .about-photo-card figcaption span {
@@ -171,7 +183,7 @@
 .skill-track {
     height: 0.2rem;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--mc-cyan-soft);
 }
 
 .skill-track span {
@@ -202,6 +214,7 @@
     border: 1px solid var(--border-subtle);
     border-radius: 0.3rem;
     background: var(--surface-card);
+    box-shadow: var(--shadow);
 }
 
 .offscreen-card h2 {

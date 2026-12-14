@@ -1,18 +1,30 @@
 <!doctype html>
 <html lang="nl">
 <head>
+    <!-- Tekenset, schaling op mobiel en paginabeschrijving voor zoekmachines -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Portfolio van Rodney Mackenbach, software developer in opleiding in Oss.">
     <title>Rodney Mackenbach | Portfolio</title>
+
+    <!-- Externe stylesheets: eerst Bootstrap, daarna algemene stijl en als laatste index.css -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="Style's/style.css">
     <link rel="stylesheet" href="Style's/index.css">
+
+    <!-- Extern script; defer wacht tot de HTML is geladen voordat het script draait -->
+    <script src="Scripts/script.js" defer></script>
 </head>
 <body>
+    <!-- Vaste kopregel met merknaam, navigatie, themaknop en CV-link -->
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand d-inline-flex align-items-center" href="index.html" aria-label="Rodney Mackenbach, home"><span class="brand-mark" aria-hidden="true">RM</span><span class="brand-name">Rodney Mackenbach</span></a>
+            <a class="brand d-inline-flex align-items-center" href="index.html" aria-label="Rodney Mackenbach, home">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span class="brand-name">Rodney Mackenbach</span>
+            </a>
+
+            <!-- Vanuit de hoofdmap verwijzen subpagina's naar Pages/... -->
             <nav class="site-nav" aria-label="Hoofdnavigatie">
                 <a href="index.html" aria-current="page">Home</a>
                 <a href="Pages/overMij.html">Over mij</a>
@@ -20,10 +32,18 @@
                 <a href="Pages/werkErvaring.html">Werkervaring</a>
                 <a href="Pages/contact.html">Contact</a>
             </nav>
+
+            <!-- Knop om licht/donker modus te schakelen (logica staat in Scripts/script.js) -->
+            <button type="button" id="theme-toggle" class="button button-outline btn theme-toggle" aria-pressed="false">
+                Licht mode
+            </button>
+
             <a class="button btn cv-link" href="Assets/CV.docx">Mijn CV <span aria-hidden="true">↗</span></a>
         </div>
     </header>
+
     <main>
+        <!-- Bovenste introductieblok met tekst, knoppen, profielkaart en opleidingsstrip -->
         <section class="home-hero" id="intro">
             <div class="container hero-layout">
                 <div class="hero-copy">
@@ -40,12 +60,16 @@
                         <p>Gamen · Computers repareren · Nieuwe dingen ontdekken <span aria-hidden="true">↗</span></p>
                     </div>
                 </div>
+
+                <!-- Profielfoto met bijschrift -->
                 <figure class="profile-card">
                     <img src="Images/me.jpg" alt="Portret van Rodney Mackenbach">
                     <span class="photo-tag">De mens achter de pixels <span aria-hidden="true">↗</span></span>
                     <figcaption><strong>Rodney Mackenbach</strong><span>Software Development · Oss</span></figcaption>
                 </figure>
             </div>
+
+            <!-- Korte statusregel over huidige leerdoelen en opleiding -->
             <div class="container">
                 <div class="study-strip">
                     <span class="micro-label">01 / Momentum</span>
@@ -54,6 +78,8 @@
                 </div>
             </div>
         </section>
+
+        <!-- Selectie van twee uitgelichte projecten -->
         <section class="container work-preview">
             <div class="section-heading section-heading-row">
                 <div>
@@ -62,6 +88,8 @@
                 </div>
                 <a class="button button-outline btn" href="Pages/projecten.html">Alle projecten <span aria-hidden="true">↗</span></a>
             </div>
+
+            <!-- Bootstrap-grid met twee kolommen vanaf medium schermbreedte -->
             <div class="project-grid row g-4">
                 <article class="col-md-6">
                     <a class="project-card" href="Pages/projecten.html#portfolio-website">
@@ -79,6 +107,7 @@
                         <div class="project-tags"><span>HTML / CSS</span><span>Bootstrap</span><span>JavaScript</span></div>
                     </a>
                 </article>
+
                 <article class="col-md-6">
                     <a class="project-card" href="Pages/gemeenteWebsite.html">
                         <div class="project-preview preview-municipality" aria-hidden="true">
@@ -98,9 +127,14 @@
             </div>
         </section>
     </main>
+
+    <!-- Voettekst onderaan de pagina -->
     <footer class="site-footer">
         <div class="container footer-inner">
-            <a class="brand d-inline-flex align-items-center" href="index.html" aria-label="Rodney Mackenbach, home"><span class="brand-mark" aria-hidden="true">RM</span><span class="brand-name">Rodney Mackenbach</span></a>
+            <a class="brand d-inline-flex align-items-center" href="index.html" aria-label="Rodney Mackenbach, home">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span class="brand-name">Rodney Mackenbach</span>
+            </a>
             <span>© 2026 Rodney Mackenbach</span>
             <a href="Pages/contact.html">Contact <span aria-hidden="true">↗</span></a>
         </div>

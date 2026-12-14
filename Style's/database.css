@@ -1,3 +1,54 @@
+main {
+    padding: 0 0 3rem;
+}
+
+.page-intro {
+    margin: 0;
+}
+
+.page-intro > p:last-child {
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.info-panel {
+    padding: 1.25rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.85rem;
+    background: var(--surface-card);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+}
+
+.info-panel p:last-child,
+.info-panel ul:last-child {
+    margin-bottom: 0;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tag-list li {
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.25rem;
+    border: 1px solid rgba(78, 180, 188, 0.28);
+    background: var(--mc-cyan-soft);
+    color: var(--mc-cyan-glow);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.detail-image {
+    width: 100%;
+    border-radius: 0.8rem;
+    object-fit: cover;
+}
+
 .back-link {
     display: inline-block;
     margin-bottom: 1.5rem;

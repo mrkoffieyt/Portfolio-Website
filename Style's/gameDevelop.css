@@ -1,3 +1,36 @@
+main {
+    padding: 0 0 3rem;
+}
+
+.page-intro {
+    margin: 0;
+}
+
+.page-intro > p:last-child {
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.info-panel {
+    padding: 1.25rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.85rem;
+    background: var(--surface-card);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+}
+
+.info-panel p:last-child,
+.info-panel ul:last-child {
+    margin-bottom: 0;
+}
+
+.detail-image {
+    width: 100%;
+    border-radius: 0.8rem;
+    object-fit: cover;
+}
+
 .back-link {
     display: inline-block;
     margin-bottom: 1.5rem;
