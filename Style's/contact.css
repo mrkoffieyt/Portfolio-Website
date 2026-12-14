@@ -241,6 +241,16 @@ main {
     font-size: 0.55rem;
 }
 
+.form-note.is-success {
+    color: var(--mc-cyan-glow);
+    font-weight: 700;
+}
+
+.form-note.is-error {
+    color: #f87171;
+    font-weight: 700;
+}
+
 @media (min-width: 48rem) {
     .contact-hero {
         padding-block: 3rem;
