@@ -1,12 +1,12 @@
 (() => {
-    const ENDPOINT = "https://formsubmit.co/ajax/mrkoffieyt@gmail.com";
-
     function initContactForm() {
         const form = document.getElementById("contact-form");
-        const statusEl = document.getElementById("form-status");
-        const submitBtn = document.getElementById("contact-submit");
+        if (!form) return;
 
-        if (!form || !statusEl || !submitBtn) return;
+        const submitBtn = document.getElementById("contact-submit");
+        const successMsg = document.getElementById("success-msg");
+        const statusEl = document.getElementById("form-status");
+        const resetBtn = document.getElementById("reset-form-btn");
 
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
@@ -16,44 +16,70 @@
                 return;
             }
 
-            const formData = new FormData(form);
-            const onderwerp = formData.get("onderwerp");
-            if (onderwerp) {
-                formData.set("_subject", `Portfolio: ${onderwerp}`);
+            const originalBtnText = submitBtn ? submitBtn.textContent : "Bericht Verzenden";
+
+            if (submitBtn) {
+                submitBtn.textContent = "Bezig met verzenden...";
+                submitBtn.disabled = true;
             }
 
-            const originalBtnHtml = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Versturen...";
-            statusEl.classList.remove("is-error", "is-success");
-            statusEl.textContent = "Bezig met verzenden naar mrkoffieyt@gmail.com...";
+            if (statusEl) {
+                statusEl.classList.remove("is-error", "is-success");
+                statusEl.textContent = "Bezig met verzenden...";
+            }
+
+            const formData = new FormData(form);
 
             try {
-                const response = await fetch(ENDPOINT, {
+                const response = await fetch(form.action, {
                     method: "POST",
+                    body: formData,
                     headers: {
                         "Accept": "application/json"
-                    },
-                    body: formData
+                    }
                 });
 
-                const data = await response.json().catch(() => ({}));
-
-                if (!response.ok || data.success === "false") {
-                    throw new Error(data.message || "Verzenden mislukt.");
+                if (response.ok) {
+                    form.reset();
+                    form.style.display = "none";
+                    if (successMsg) {
+                        successMsg.classList.remove("d-none");
+                    }
+                    if (statusEl) {
+                        statusEl.textContent = "";
+                    }
+                    window.scrollTo({ top: 200, behavior: "smooth" });
+                } else {
+                    throw new Error("Verzenden mislukt");
                 }
-
-                form.reset();
-                statusEl.classList.add("is-success");
-                statusEl.textContent = "Bedankt! Je bericht is verstuurd naar mrkoffieyt@gmail.com.";
             } catch (error) {
-                statusEl.classList.add("is-error");
-                statusEl.textContent = "Kon het bericht niet direct versturen. Mail eventueel rechtstreeks naar mrkoffieyt@gmail.com.";
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
+                if (statusEl) {
+                    statusEl.classList.add("is-error");
+                    statusEl.textContent = "Oeps! Er ging iets mis. Probeer het later opnieuw of mail direct naar mrkoffieyt@gmail.com.";
+                }
+                if (submitBtn) {
+                    submitBtn.textContent = originalBtnText;
+                    submitBtn.disabled = false;
+                }
             }
         });
+
+        if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+                if (successMsg) {
+                    successMsg.classList.add("d-none");
+                }
+                form.style.display = "";
+                if (submitBtn) {
+                    submitBtn.textContent = "Bericht Verzenden";
+                    submitBtn.disabled = false;
+                }
+                if (statusEl) {
+                    statusEl.classList.remove("is-error", "is-success");
+                    statusEl.textContent = "Wordt direct verstuurd via Formspree.";
+                }
+            });
+        }
     }
 
     document.addEventListener("DOMContentLoaded", initContactForm);

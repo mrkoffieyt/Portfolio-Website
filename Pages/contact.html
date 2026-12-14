@@ -16,7 +16,7 @@
 <body>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand d-inline-flex align-items-center" href="../index.html" aria-label="Rodney Mackenbach, home">
+            <a class="brand" href="../index.html" aria-label="Rodney Mackenbach, home">
                 <span class="brand-mark" aria-hidden="true">RM</span>
                 <span class="brand-name">Rodney Mackenbach</span>
             </a>
@@ -30,64 +30,98 @@
             </nav>
 
             <button type="button" id="theme-toggle" class="button button-outline btn theme-toggle" aria-pressed="false">
-                Licht mode
+                Light
             </button>
 
-            <a class="button button-outline btn cv-link" href="../Assets/CV.docx">Mijn CV <span aria-hidden="true">↗</span></a>
+            <a class="button btn cv-link" href="../Assets/CV.docx">Mijn CV</a>
         </div>
     </header>
 
     <main>
         <section class="contact-hero">
             <div class="container">
-                <p class="micro-label">01 / Open voor een volgende stap</p>
-                <h1>Een idee, een vraag<br><span>of gewoon hallo?</span></h1>
-                <p>Ik sta open voor een stage, een samenwerking of een goed gesprek over software. Vertel me waar je aan denkt.</p>
+                <p class="micro-label">01 / Contact &amp; Kansen</p>
+                <h1>Een idee, een stage<br><span>of gewoon even sparren?</span></h1>
+                <p>Ik bouw graag aan praktische software en nette webprojecten. Heb je een stageplek, een tof idee of een vraag? Stuur gerust een bericht — geen formele drempel nodig.</p>
+                <div class="vibe-pills" aria-label="Persoonlijke kernpunten">
+                    <span class="vibe-pill">Stage &amp; projecten</span>
+                    <span class="vibe-pill">Snelle reactie</span>
+                    <span class="vibe-pill">Software Development</span>
+                </div>
             </div>
         </section>
 
         <section class="container contact-content">
-            <div class="row g-5">
+            <div class="row g-4 g-lg-5">
                 <div class="col-lg-5 contact-direct">
-                    <p class="status-label"><span></span> Beschikbaar voor stage</p>
-                    <h2>Laten we kennismaken.</h2>
-                    <p>Liever direct contact? Stuur me gerust een e-mail.</p>
-                    <div class="contact-item">
-                        <span class="micro-label">E-mail</span>
-                        <a href="mailto:mrkoffieyt@gmail.com">mrkoffieyt@gmail.com <span aria-hidden="true">↗</span></a>
+                    <div class="rk-contact-card h-100">
+                        <p class="status-label"><span class="status-dot" aria-hidden="true"></span> Beschikbaar voor stage</p>
+                        <h2>Laten we kennismaken.</h2>
+                        <p>Liever direct een bericht sturen? Vul rechts het formulier in — het komt rechtstreeks bij mij binnen.</p>
+
+                        <div class="contact-item-box">
+                            <span class="contact-icon" aria-hidden="true">@</span>
+                            <div>
+                                <span class="micro-label">Directe inbox</span>
+                                <a href="mailto:mrkoffieyt@gmail.com">mrkoffieyt@gmail.com</a>
+                                <small>Ontvangt alle berichten uit het formulier</small>
+                            </div>
+                        </div>
+
+                        <div class="contact-item-box">
+                            <span class="contact-icon" aria-hidden="true">#</span>
+                            <div>
+                                <span class="micro-label">Opleiding</span>
+                                <strong>Koning Willem I College</strong>
+                                <small>Oss · Software Development · Klas IOO25S</small>
+                            </div>
+                        </div>
+
+                        <blockquote class="contact-quote">
+                            “Ik reageer meestal binnen 24 uur — of het nu gaat om een stageplek, een project of een leuk idee om samen uit te werken.”
+                            <cite>— Rodney Mackenbach</cite>
+                        </blockquote>
                     </div>
-                    <div class="contact-item">
-                        <span class="micro-label">Opleiding</span>
-                        <strong>Koning Willem I College</strong>
-                        <small>Oss / Software Development / IOO25S</small>
-                    </div>
-                    <blockquote>“Ik streef ernaar om binnen 24 uur op zakelijke berichten te reageren.”<cite>— Rodney</cite></blockquote>
                 </div>
 
-                <div class="col-lg-7">
-                    <form class="contact-form" id="contact-form" action="https://formsubmit.co/ajax/mrkoffieyt@gmail.com" method="POST">
+                <div class="col-lg-7 contact-form-box">
+                    <div class="rk-contact-card">
                         <h2>Stuur me een bericht</h2>
+                        <p class="form-intro">Geen Outlook nodig: je bericht wordt direct verstuurd naar <strong>mrkoffieyt@gmail.com</strong>.</p>
 
-                        <!-- Optionele FormSubmit-instellingen -->
-                        <input type="hidden" name="_subject" value="Nieuw bericht via portfolio contactformulier">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                        <div id="success-msg" class="success-box d-none mb-4" role="status" aria-live="polite">
+                            <strong>Bericht ontvangen.</strong> Bedankt voor je bericht — ik neem zo snel mogelijk contact met je op.
+                            <div>
+                                <button type="button" id="reset-form-btn" class="button btn reset-msg-btn">Nog een bericht sturen</button>
+                            </div>
+                        </div>
 
-                        <label class="form-label" for="contact-name">Naam</label>
-                        <input class="form-control" id="contact-name" name="naam" placeholder="Je naam" autocomplete="name" required>
+                        <form class="contact-form" id="contact-form" action="https://formspree.io/f/mykkykev" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="contact-name">Naam</label>
+                                    <input class="form-control" id="contact-name" name="name" placeholder="Bijv. Sam de Vries" autocomplete="name" required>
+                                </div>
 
-                        <label class="form-label" for="contact-email">E-mailadres</label>
-                        <input class="form-control" id="contact-email" name="email" type="email" placeholder="jij@voorbeeld.nl" autocomplete="email" required>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="contact-email">E-mailadres</label>
+                                    <input class="form-control" id="contact-email" name="email" type="email" placeholder="naam@voorbeeld.nl" autocomplete="email" required>
+                                </div>
+                            </div>
 
-                        <label class="form-label" for="contact-subject">Onderwerp</label>
-                        <input class="form-control" id="contact-subject" name="onderwerp" placeholder="Waar gaat je bericht over?" required>
+                            <label class="form-label" for="contact-subject">Onderwerp</label>
+                            <input class="form-control" id="contact-subject" name="subject" placeholder="Bijv. Stageplek, samenwerking of vraag" required>
 
-                        <label class="form-label" for="contact-message">Bericht</label>
-                        <textarea class="form-control" id="contact-message" name="bericht" rows="4" placeholder="Vertel kort over je idee of vraag..." required></textarea>
+                            <label class="form-label" for="contact-message">Bericht</label>
+                            <textarea class="form-control" id="contact-message" name="message" rows="5" placeholder="Vertel kort waar je aan denkt of hoe we kunnen samenwerken..." required></textarea>
 
-                        <button class="button btn" type="submit" id="contact-submit">Verstuur bericht <span aria-hidden="true">↗</span></button>
-                        <p class="form-note" id="form-status" role="status" aria-live="polite">Je bericht wordt direct doorgestuurd naar mrkoffieyt@gmail.com.</p>
-                    </form>
+                            <button class="button btn" type="submit" id="contact-submit">Bericht Verzenden</button>
+
+                            <p class="form-note" id="form-status" role="status" aria-live="polite">
+                                Wordt direct verstuurd via Formspree.
+                            </p>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -95,12 +129,12 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <a class="brand d-inline-flex align-items-center" href="../index.html" aria-label="Rodney Mackenbach, home">
+            <a class="brand" href="../index.html" aria-label="Rodney Mackenbach, home">
                 <span class="brand-mark" aria-hidden="true">RM</span>
                 <span class="brand-name">Rodney Mackenbach</span>
             </a>
-            <span>© 2026 Rodney Mackenbach</span>
-            <a href="../index.html">Home <span aria-hidden="true">↗</span></a>
+            <p>© 2026 Rodney Mackenbach · Klas IOO25S</p>
+            <a href="../index.html">Home</a>
         </div>
     </footer>
 </body>
