@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Smart Bin embedded project met Arduino, ultrasone sensor, servo en gassensor.">
+    <title>Embedded systeem | Rodney Mackenbach</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../Style's/style.css">
+    <link rel="stylesheet" href="../Style's/embedded.css">
+
+    <script src="../Scripts/script.js" defer></script>
+    <script src="../Scripts/embedded.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand d-inline-flex align-items-center" href="../index.html" aria-label="Rodney Mackenbach, home">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span class="brand-name">Rodney Mackenbach</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Hoofdnavigatie">
+                <a href="../index.html">Home</a>
+                <a href="overMij.html">Over mij</a>
+                <a href="projecten.html" aria-current="page">Projecten</a>
+                <a href="werkErvaring.html">Werkervaring</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <button type="button" id="theme-toggle" class="button button-outline btn theme-toggle" aria-pressed="false">
+                Licht mode
+            </button>
+
+            <a class="button button-outline btn cv-link" href="../Assets/CV.docx">Mijn CV <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+
+    <main class="project-detail">
+        <section class="project-hero">
+            <div class="container">
+                <a class="back-link" href="projecten.html">
+                    <span class="back-arrow" aria-hidden="true">←</span>
+                    <span>Terug naar projecten</span>
+                </a>
+                <p class="micro-label">02 / Embedded Systems · Smart Bin</p>
+                <h1>Project <span>Smart Bin</span></h1>
+                <p class="hero-lead">
+                    Een intelligente afvaloplossing die sensortechnologie combineert met contactloze bediening, automatische dekselaansturing en luchtkwaliteitsmeting.
+                </p>
+                <div class="hero-pills" aria-label="Projectkenmerken">
+                    <span class="hero-pill">Arduino C++</span>
+                    <span class="hero-pill">Sensoren &amp; Servo</span>
+                    <span class="hero-pill">Contactloze bediening</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container detail-section">
+            <div class="detail-feature">
+                <div class="info-panel">
+                    <h2>Projectanalyse &amp; concept</h2>
+                    <p>
+                        Binnen de module Embedded Systems is de <strong>Smart Bin</strong> ontwikkeld: een prullenbak die is opgezet om contactloos openen en sluiten te combineren met statusmeting in de bak.
+                    </p>
+                    <p>
+                        Een ultrasone sensor meet de afstand tot een hand of object en stuurt bij detectie een servo aan om het deksel te openen. Daarnaast leest een gassensor waarden uit om een indicatie-led aan te sturen.
+                    </p>
+
+                    <ul class="tag-list" aria-label="Gebruikte technieken">
+                        <li>C++ / Arduino</li>
+                        <li>HC-SR04</li>
+                        <li>SG90 Servo</li>
+                        <li>MQ-135</li>
+                    </ul>
+                </div>
+
+                <div class="info-panel hardware-panel">
+                    <h2>Gebruikte hardware</h2>
+                    <ul class="hardware-list">
+                        <li><strong>Arduino Uno</strong><span>Microcontroller</span></li>
+                        <li><strong>HC-SR04</strong><span>Ultrasoon afstandsensor</span></li>
+                        <li><strong>SG90</strong><span>Micro servo motor</span></li>
+                        <li><strong>MQ-135</strong><span>Gas / luchtkwaliteitssensor</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Eerste deel: Arduino C++ code -->
+            <div class="code-panel">
+                <div class="code-header">
+                    <div>
+                        <p class="micro-label">02 / De logica</p>
+                        <h2>Arduino code (C++)</h2>
+                    </div>
+                    <button type="button" class="copy-code-btn" id="copy-code-btn">Kopieer code</button>
+                </div>
+                <p class="code-intro">
+                    De aansturing van afstand, servo-hoek en gasdrempel is geschreven in C++ voor de Arduino:
+                </p>
+                <pre class="code-block"><code id="arduino-code">#include &lt;Servo.h&gt;
+
+// ---------- PIN DEFINITIES ----------
+const int TRIG_PIN = 9;
+const int ECHO_PIN = 10;
+const int SERVO_PIN = 6;
+const int GAS_PIN = A0;
+const int LED_PIN = 3;
+
+// ---------- VARIABELEN ----------
+Servo lidServo;
+long duration;
+int distance;
+int gasValue;
+
+const int openDistance = 15;     // Afstand in cm om de deksel te openen
+const int gasThreshold = 400;    // Drempel voor stankmelding
+bool lidOpen = false;
+
+// ---------- AFSTAND METEN FUNCTIE ----------
+int getDistance() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  long d = pulseIn(ECHO_PIN, HIGH);
+  int cm = d * 0.034 / 2;
+  return cm;
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(LED_PIN, OUTPUT);
+
+  lidServo.attach(SERVO_PIN);
+  lidServo.write(0);  // Deksel initieel sluiten
+}
+
+void loop() {
+  distance = getDistance();
+  if (distance &lt; openDistance &amp;&amp; !lidOpen) {
+    lidServo.write(90);  // Openen
+    lidOpen = true;
+    delay(3000);
+  }
+  if (lidOpen &amp;&amp; distance &gt;= openDistance) {
+    lidServo.write(0);   // Sluiten
+    lidOpen = false;
+    delay(500);
+  }
+
+  gasValue = analogRead(GAS_PIN);
+  if (gasValue &gt; gasThreshold) {
+    digitalWrite(LED_PIN, HIGH);
+  } else {
+    digitalWrite(LED_PIN, LOW);
+  }
+  delay(300);
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Tweede deel: de 2 foto's naast elkaar -->
+        <section class="container gallery-section" aria-label="Prototype en schakeling">
+            <div class="section-head">
+                <div>
+                    <p class="micro-label">03 / Beeldmateriaal</p>
+                    <h2>Prototype &amp; schakeling</h2>
+                </div>
+                <p class="gallery-hint">Klik op een foto om deze vergroot te bekijken.</p>
+            </div>
+
+            <div class="embedded-photo-grid">
+                <figure class="embedded-card" tabindex="0" role="button" data-index="0">
+                    <div class="embedded-thumb">
+                        <img class="detail-image" src="../Images/Embedded%20Prototype.jpg" alt="Het fysieke hardware prototype van de Smart Bin" loading="lazy">
+                        <span class="zoom-badge">Bekijk scherm</span>
+                    </div>
+                    <figcaption>
+                        <strong>Het fysieke hardware prototype</strong>
+                        <span>Opstelling met sensoren en behuizing</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="embedded-card" tabindex="0" role="button" data-index="1">
+                    <div class="embedded-thumb">
+                        <img class="detail-image" src="../Images/Embedded.jpg" alt="Elektronisch schakelschema en bedrading op de werktafel" loading="lazy">
+                        <span class="zoom-badge">Bekijk scherm</span>
+                    </div>
+                    <figcaption>
+                        <strong>Elektronisch schakelschema &amp; bedrading</strong>
+                        <span>Aansluitingen op de microcontroller en servo</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <div class="image-lightbox" id="image-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="lightbox-backdrop" data-close-lightbox></div>
+        <div class="lightbox-dialog">
+            <div class="lightbox-top">
+                <p id="lightbox-title">Het fysieke hardware prototype</p>
+                <span class="lightbox-counter" id="lightbox-counter">1 / 2</span>
+                <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Sluiten">✕</button>
+            </div>
+            <div class="lightbox-body">
+                <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Vorige afbeelding">‹</button>
+                <img id="lightbox-img" src="../Images/Embedded%20Prototype.jpg" alt="">
+                <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Volgende afbeelding">›</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand d-inline-flex align-items-center" href="../index.html" aria-label="Rodney Mackenbach, home">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span class="brand-name">Rodney Mackenbach</span>
+            </a>
+            <p>© 2026 Rodney Mackenbach</p>
+            <a href="contact.html">Even contact opnemen? <span aria-hidden="true">→</span></a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hamster Escape: Run for Freedom — een 3D Unity & C# gameprototype over een hamster in een loopbal met een verrassende plot twist.">
+    <title>Hamster Escape | Rodney Mackenbach</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../Style's/style.css">
+    <link rel="stylesheet" href="../Style's/gameDevelop.css">
+
+    <script src="../Scripts/script.js" defer></script>
+    <script src="../Scripts/gameDevelop.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand d-inline-flex align-items-center" href="../index.html" aria-label="Rodney Mackenbach, home">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span class="brand-name">Rodney Mackenbach</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Hoofdnavigatie">
+                <a href="../index.html">Home</a>
+                <a href="overMij.html">Over mij</a>
+                <a href="projecten.html" aria-current="page">Projecten</a>
+                <a href="werkErvaring.html">Werkervaring</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <button type="button" id="theme-toggle" class="button button-outline btn theme-toggle" aria-pressed="false">
+                Licht mode
+            </button>
+
+            <a class="button button-outline btn cv-link" href="../Assets/CV.docx">Mijn CV <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+
+    <main class="project-detail">
+        <section class="project-hero">
+            <div class="container">
+                <a class="back-link" href="projecten.html">
+                    <span class="back-arrow" aria-hidden="true">←</span>
+                    <span>Terug naar projecten</span>
+                </a>
+                <p class="micro-label">05 / Game development · Unity &amp; C#</p>
+                <h1>Hamster Escape: <span>Run for Freedom!</span></h1>
+                <p class="hero-lead">
+                    Een 3D-gameprototype waarin een hamster uit zijn kooi ontsnapt in een loopbal, langs stadsafval en obstakels rolt richting vrijheid en eindigt met een onverwachte wending.
+                </p>
+                <div class="hero-pills" aria-label="Projectkenmerken">
+                    <span class="hero-pill">Unity &amp; C#</span>
+                    <span class="hero-pill">3D Physics &amp; level design</span>
+                    <span class="hero-pill">Gameplay &amp; plot twist</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container detail-section">
+            <div class="detail-feature">
+                <div class="info-panel">
+                    <h2>Verhaal, gameplay &amp; techniek</h2>
+                    <p>
+                        In dit gameprototype ontsnapt een ondernemende hamster in een loopbal uit zijn vertrouwde kooi en gaat hij op pad door een drukke stad vol obstakels en rondslingerend afval. Het doel is om een natuurgebied te bereiken en daar de bal te breken voor echte vrijheid tot blijkt dat het om een stadspark gaat en hij nog midden in de stad zit.
+                    </p>
+                    <p>
+                        Binnen <strong>Unity</strong> met <strong>C#</strong> lag de focus op vloeiende besturing, de 3D-physics van de rollende loopbal, botsingen met hindernissen en het opbouwen van het level.
+                    </p>
+
+                    <ul class="tag-list" aria-label="Gebruikte technieken">
+                        <li>C# Scripting</li>
+                        <li>Unity Engine</li>
+                        <li>3D Game Physics</li>
+                        <li>Level Design</li>
+                    </ul>
+                </div>
+
+                <div class="info-panel dev-panel">
+                    <h2>Kernpunten van het prototype</h2>
+                    <div class="dev-grid">
+                        <div class="dev-item">
+                            <strong>Premisse</strong>
+                            <span>Ontsnapping in loopbal met humoristische plot twist</span>
+                        </div>
+                        <div class="dev-item">
+                            <strong>Obstakels</strong>
+                            <span>Afval en hindernissen ontwijken in een stedelijke route</span>
+                        </div>
+                        <div class="dev-item">
+                            <strong>3D Physics</strong>
+                            <span>Rolgedrag, collision detection en levelindeling</span>
+                        </div>
+                        <div class="dev-item">
+                            <strong>Presentatie</strong>
+                            <span>Coverbeeld en gameplay-opname op één overzichtspagina</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container media-section" aria-label="Beeld en gameplay van Hamster Escape">
+            <div class="section-head">
+                <div>
+                    <p class="micro-label">05 / Illustratie &amp; opname</p>
+                    <h2>Beeldmateriaal &amp; gameplay</h2>
+                </div>
+                <p class="media-hint">Bekijk de illustratie of start de gameplay-video hieronder.</p>
+            </div>
+
+            <div class="game-media-grid">
+                <figure class="game-cover info-panel">
+                    <div class="cover-frame">
+                        <img class="detail-image" src="../Images/Thumbnail.png" alt="Hamster Escape: een hamster rent richting vrijheid">
+                        <button type="button" class="preview-btn" id="open-cover-modal">Volledig beeld</button>
+                    </div>
+                    <figcaption>
+                        <strong>Coverillustratie</strong>
+                        <span>Visuele stijl en sfeer van het Hamster Escape-concept</span>
+                    </figcaption>
+                </figure>
+
+                <section class="game-video info-panel" aria-label="Gameplay-opname">
+                    <div class="video-meta">
+                        <p class="micro-label">Gameplay opname</p>
+                        <h2>3D-beweging &amp; level in actie</h2>
+                        <p>De opname laat de rollende loopbal, de omgeving en de besturing in het prototype zien.</p>
+                        <div class="playback-controls" role="group" aria-label="Snelbediening gameplay-video">
+                            <button type="button" class="ctrl-btn" id="toggle-play-btn">Afspelen / Pauze</button>
+                            <button type="button" class="ctrl-btn" id="restart-video-btn">Opnieuw</button>
+                            <button type="button" class="ctrl-btn" id="speed-toggle-btn" data-speed="1">Snelheid: 1x</button>
+                        </div>
+                    </div>
+                    <video id="gameplay-video" controls preload="metadata" poster="../Images/Thumbnail.png" aria-label="Gameplay-opname van Hamster Escape">
+                        <source src="../Assets/Gamelay.mp4" type="video/mp4">
+                        Je browser ondersteunt deze video-tag niet.
+                    </video>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <div class="cover-modal" id="cover-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cover-modal-title">
+        <div class="cover-backdrop" data-close-cover></div>
+        <div class="cover-dialog">
+            <div class="cover-top">
+                <p id="cover-modal-title">Hamster Escape · Coverillustratie</p>
+                <button type="button" class="cover-close" id="close-cover-modal" aria-label="Sluiten">✕</button>
+            </div>
+            <div class="cover-body">
+                <img src="../Images/Thumbnail.png" alt="Hamster Escape: een hamster rent richting vrijheid">
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand d-inline-flex align-items-center" href="../index.html" aria-label="Rodney Mackenbach, home">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span class="brand-name">Rodney Mackenbach</span>
+            </a>
+            <p>© 2026 Rodney Mackenbach</p>
+            <a href="contact.html">Even contact opnemen? <span aria-hidden="true">→</span></a>
+        </div>
+    </footer>
+</body>
+</html>

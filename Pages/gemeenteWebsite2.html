@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tweede versie van de Gemeente Oss eindopdracht met eigen stijlen, scripts per onderdeel en een verborgen minigame.">
+    <title>Gemeente Oss 2 | Rodney Mackenbach</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../Style's/style.css">
+    <link rel="stylesheet" href="../Style's/gemeenteWebsite2.css">
+
+    <script src="../Scripts/script.js" defer></script>
+    <script src="../Scripts/gemeenteWebsite2.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand d-inline-flex align-items-center" href="../index.html" aria-label="Rodney Mackenbach, home">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span class="brand-name">Rodney Mackenbach</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Hoofdnavigatie">
+                <a href="../index.html">Home</a>
+                <a href="overMij.html">Over mij</a>
+                <a href="projecten.html" aria-current="page">Projecten</a>
+                <a href="werkErvaring.html">Werkervaring</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <button type="button" id="theme-toggle" class="button button-outline btn theme-toggle" aria-pressed="false">
+                Licht mode
+            </button>
+
+            <a class="button button-outline btn cv-link" href="../Assets/CV.docx">Mijn CV <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+
+    <main class="project-detail">
+        <section class="project-hero">
+            <div class="container">
+                <a class="back-link" href="projecten.html">
+                    <span class="back-arrow" aria-hidden="true">←</span>
+                    <span>Terug naar projecten</span>
+                </a>
+                <p class="micro-label">04 / Web eindopdracht · Modulaire opzet</p>
+                <h1>Gemeente <span>Oss 2</span></h1>
+                <p class="hero-lead">
+                    Een vernieuwde uitwerking rondom Oss waarin elk onderdeel zijn eigen stylesheet en script kreeg, gecombineerd met erfgoed, horeca, sport, lokale IT en een verborgen minigame.
+                </p>
+                <div class="hero-pills" aria-label="Projectkenmerken">
+                    <span class="hero-pill">Eigen CSS &amp; JS per onderdeel</span>
+                    <span class="hero-pill">Erfgoed, horeca, sport &amp; IT</span>
+                    <span class="hero-pill">Verborgen minigame</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container detail-section">
+            <div class="detail-feature">
+                <div class="info-panel">
+                    <h2>Nieuwe opzet &amp; extra functies</h2>
+                    <p>
+                        Waar de eerste versie draaide om één gezamenlijke basis, is deze eindopdracht verder uitgebouwd met aparte bestanden voor verschillende onderdelen zoals <strong>Ontdek Oss</strong>, <strong>Lunch</strong>, <strong>Sport</strong>, <strong>ICT</strong>, <strong>Contact</strong> en een <strong>minigame</strong>.
+                    </p>
+                    <p>
+                        Naast informatie over het Vorstengraf, Museum Jan Cunen, het Golfbad, TOP Oss en lokale IT-bedrijven zit er een verborgen spelletje in verstopt voor bezoekers die verder kijken dan het hoofdmenu.
+                    </p>
+
+                    <ul class="tag-list" aria-label="Onderdelen in dit project">
+                        <li>Ontdek Oss &amp; historie</li>
+                        <li>Horeca &amp; lunch</li>
+                        <li>Sport &amp; recreatie</li>
+                        <li>IT &amp; bedrijven</li>
+                        <li>Verborgen minigame</li>
+                    </ul>
+                </div>
+
+                <div class="info-panel structure-panel">
+                    <h2>Opbouw van de eindopdracht</h2>
+                    <dl class="project-facts">
+                        <div>
+                            <dt>Structuur</dt>
+                            <dd>Hoofdpagina, 6 subpagina’s, eigen styles &amp; scripts</dd>
+                        </div>
+                        <div>
+                            <dt>Thema &amp; sfeer</dt>
+                            <dd>Frisse groen- en minttinten met eigen koppen en kaarten</dd>
+                        </div>
+                        <div>
+                            <dt>Extraatje</dt>
+                            <dd>Geheime minigame naast de reguliere informatieschermen</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="container gallery-section" aria-label="Overzicht van schermen uit Gemeente Oss 2">
+            <div class="section-head">
+                <div>
+                    <p class="micro-label">04 / Schermen &amp; interactie</p>
+                    <h2>Onderdelen van Gemeente Oss 2</h2>
+                </div>
+                <div class="filter-bar" role="group" aria-label="Filter schermen op categorie">
+                    <button type="button" class="filter-btn is-active" data-filter="all">Alles (6)</button>
+                    <button type="button" class="filter-btn" data-filter="stad">Stad &amp; ontdekken</button>
+                    <button type="button" class="filter-btn" data-filter="leven">Leven &amp; IT</button>
+                    <button type="button" class="filter-btn" data-filter="extra">Extra</button>
+                </div>
+            </div>
+
+            <div class="oss2-gallery">
+                <figure class="oss2-card" data-category="stad" data-index="0" tabindex="0" role="button">
+                    <div class="oss2-thumb">
+                        <img class="detail-image" src="../Images/HomePage2.png" alt="Startscherm van Gemeente Oss versie 2" loading="lazy">
+                        <span class="zoom-badge">Bekijk scherm</span>
+                    </div>
+                    <figcaption>
+                        <strong>Startpagina · Oss in vogelvlucht</strong>
+                        <span>Ligging tussen ’s-Hertogenbosch en Nijmegen met circa 90.000 inwoners</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="oss2-card" data-category="stad" data-index="1" tabindex="0" role="button">
+                    <div class="oss2-thumb">
+                        <img class="detail-image" src="../Images/DiscoverPage2.png" alt="Ontdek Oss pagina met Vorstengraf, Museum Jan Cunen en natuur" loading="lazy">
+                        <span class="zoom-badge">Bekijk scherm</span>
+                    </div>
+                    <figcaption>
+                        <strong>Ontdek Oss · Erfgoed &amp; natuur</strong>
+                        <span>Vorstengraf, Museum Jan Cunen, Maasheggen en Herperduin</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="oss2-card" data-category="leven" data-index="2" tabindex="0" role="button">
+                    <div class="oss2-thumb">
+                        <img class="detail-image" src="../Images/LunchPage2.png" alt="Lunchpagina met eetgelegenheden in Oss" loading="lazy">
+                        <span class="zoom-badge">Bekijk scherm</span>
+                    </div>
+                    <figcaption>
+                        <strong>Lunch &amp; streekplekken</strong>
+                        <span>Zaken als Het Oude Raadhuis, D’n Omgang, Tante Pietje en La Colline</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="oss2-card" data-category="leven" data-index="3" tabindex="0" role="button">
+                    <div class="oss2-thumb">
+                        <img class="detail-image" src="../Images/SportPage2.png" alt="Sportpagina met clubs en sportlocaties in Oss" loading="lazy">
+                        <span class="zoom-badge">Bekijk scherm</span>
+                    </div>
+                    <figcaption>
+                        <strong>Sport &amp; beweging</strong>
+                        <span>TOP Oss, De Rusheuvel, Het Golfbad, atletiek en hockey</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="oss2-card" data-category="leven" data-index="4" tabindex="0" role="button">
+                    <div class="oss2-thumb">
+                        <img class="detail-image" src="../Images/ICTPage2.png" alt="ICT en technologiebedrijven in Oss" loading="lazy">
+                        <span class="zoom-badge">Bekijk scherm</span>
+                    </div>
+                    <figcaption>
+                        <strong>IT &amp; digitale bedrijvigheid</strong>
+                        <span>Cloud, cybersecurity, software en ondersteuning voor bedrijven</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="oss2-card" data-category="extra" data-index="5" tabindex="0" role="button">
+                    <div class="oss2-thumb">
+                        <img class="detail-image" src="../Images/SecretPage2.png" alt="Verborgen minigame scherm in Gemeente Oss versie 2" loading="lazy">
+                        <span class="zoom-badge">Bekijk scherm</span>
+                    </div>
+                    <figcaption>
+                        <strong>Verborgen minigame</strong>
+                        <span>Een onverwacht spelletje verstopt in de site</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <div class="image-lightbox" id="image-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="lightbox-backdrop" data-close-lightbox></div>
+        <div class="lightbox-dialog">
+            <div class="lightbox-top">
+                <p id="lightbox-title">Startpagina · Oss in vogelvlucht</p>
+                <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+                <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Sluiten">✕</button>
+            </div>
+            <div class="lightbox-body">
+                <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Vorige afbeelding">‹</button>
+                <img id="lightbox-img" src="../Images/HomePage2.jpg" alt="">
+                <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Volgende afbeelding">›</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand d-inline-flex align-items-center" href="../index.html" aria-label="Rodney Mackenbach, home">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span class="brand-name">Rodney Mackenbach</span>
+            </a>
+            <p>© 2026 Rodney Mackenbach</p>
+            <a href="contact.html">Even contact opnemen? <span aria-hidden="true">→</span></a>
+        </div>
+    </footer>
+</body>
+</html>

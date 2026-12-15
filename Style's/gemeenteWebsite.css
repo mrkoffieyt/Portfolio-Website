@@ -12,20 +12,41 @@
     background: linear-gradient(125deg, #ffffff 0%, #eef6f7 65%, #ffffff 100%);
 }
 
+/* Verbeterde terugknop voor projectpagina's */
 .back-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    margin-bottom: 1.1rem;
-    color: var(--mc-cyan-glow);
-    font-size: 0.85rem;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.65rem;
+    background: var(--surface-card);
+    color: var(--text-main);
+    font-size: 0.82rem;
     font-weight: 700;
     text-decoration: none;
-    transition: transform 160ms ease, color 160ms ease;
+    box-shadow: var(--shadow);
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
-.back-link:hover {
-    color: var(--text-main);
+.back-link:hover,
+.back-link:focus-visible {
+    outline: none;
+    transform: translateY(-2px);
+    border-color: var(--border-glow);
+    background: var(--mc-cyan-soft);
+    color: var(--mc-cyan-glow);
+}
+
+.back-arrow {
+    color: var(--mc-cyan-glow);
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: transform 180ms ease;
+}
+
+.back-link:hover .back-arrow {
     transform: translateX(-3px);
 }
 
