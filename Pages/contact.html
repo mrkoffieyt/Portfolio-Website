@@ -2,25 +2,31 @@
 <html lang="nl">
 <head>
     <meta charset="utf-8">
+    <!-- Zorgt dat de pagina op mobiel en tablet netjes schaalt (mobile-first) -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Neem contact op met Rodney Mackenbach voor een stage, samenwerking of project.">
     <title>Contact | Rodney Mackenbach</title>
 
+    <!-- Bootstrap voor het grid-systeem (rijen en kolommen), gevolgd door jouw eigen CSS-bestanden -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../Style's/style.css">
     <link rel="stylesheet" href="../Style's/contact.css">
 
+    <!-- defer zorgt dat het script pas draait nadat de HTML is geladen; script.js regelt o.a. thema/navigatie, contact.js regelt het formulier -->
     <script src="../Scripts/script.js" defer></script>
     <script src="../Scripts/contact.js" defer></script>
 </head>
 <body>
+    <!-- Vaste navigatiebalk bovenaan de pagina -->
     <header class="site-header">
         <div class="container header-inner">
+            <!-- Logo/merknaam terug naar de hoofdpagina -->
             <a class="brand" href="../index.html" aria-label="Rodney Mackenbach, home">
                 <span class="brand-mark" aria-hidden="true">RM</span>
                 <span class="brand-name">Rodney Mackenbach</span>
             </a>
 
+            <!-- Hoofdmenu; aria-current="page" markeert dat dit de actieve pagina is -->
             <nav class="site-nav" aria-label="Hoofdnavigatie">
                 <a href="../index.html">Home</a>
                 <a href="overMij.html">Over mij</a>
@@ -29,15 +35,18 @@
                 <a href="contact.html" aria-current="page">Contact</a>
             </nav>
 
+            <!-- Knop om tussen dark en light mode te wisselen (wordt aangestuurd vanuit script.js) -->
             <button type="button" id="theme-toggle" class="button button-outline btn theme-toggle" aria-pressed="false">
                 Light
             </button>
 
+            <!-- Directe link om het CV te downloaden -->
             <a class="button btn cv-link" href="../Assets/CV.docx">Mijn CV</a>
         </div>
     </header>
 
     <main>
+        <!-- Intro-banner bovenaan de contactpagina met kernpunten -->
         <section class="contact-hero">
             <div class="container">
                 <p class="micro-label">01 / Contact &amp; Kansen</p>
@@ -51,8 +60,10 @@
             </div>
         </section>
 
+        <!-- Hoofdinhoud verdeeld over twee kolommen op grotere schermen -->
         <section class="container contact-content">
             <div class="row g-4 g-lg-5">
+                <!-- Linkerkolom: persoonlijke contactinfo, opleiding en korte quote -->
                 <div class="col-lg-5 contact-direct">
                     <div class="rk-contact-card h-100">
                         <p class="status-label"><span class="status-dot" aria-hidden="true"></span> Beschikbaar voor stage</p>
@@ -84,11 +95,13 @@
                     </div>
                 </div>
 
+                <!-- Rechterkolom: succesmelding en het contactformulier -->
                 <div class="col-lg-7 contact-form-box">
                     <div class="rk-contact-card">
                         <h2>Stuur me een bericht</h2>
                         <p class="form-intro">Geen Outlook nodig: je bericht wordt direct verstuurd naar <strong>mrkoffieyt@gmail.com</strong>.</p>
 
+                        <!-- Verborgen succesblok (d-none); contact.js maakt dit zichtbaar nadat Formspree succesvol is verstuurd -->
                         <div id="success-msg" class="success-box d-none mb-4" role="status" aria-live="polite">
                             <strong>Bericht ontvangen.</strong> Bedankt voor je bericht — ik neem zo snel mogelijk contact met je op.
                             <div>
@@ -96,15 +109,18 @@
                             </div>
                         </div>
 
+                        <!-- Formulier gekoppeld aan Formspree; contact.js vangt het submit-event op via fetch() -->
                         <form class="contact-form" id="contact-form" action="https://formspree.io/f/mykkykev" method="POST">
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label" for="contact-name">Naam</label>
+                                    <!-- name="name" wordt meegestuurd in FormData naar Formspree; required verplicht invullen -->
                                     <input class="form-control" id="contact-name" name="name" placeholder="Bijv. Sam de Vries" autocomplete="name" required>
                                 </div>
 
                                 <div class="col-md-6">
                                     <label class="form-label" for="contact-email">E-mailadres</label>
+                                    <!-- type="email" controleert automatisch of er een geldig e-mailadres is ingevuld -->
                                     <input class="form-control" id="contact-email" name="email" type="email" placeholder="naam@voorbeeld.nl" autocomplete="email" required>
                                 </div>
                             </div>
@@ -115,8 +131,10 @@
                             <label class="form-label" for="contact-message">Bericht</label>
                             <textarea class="form-control" id="contact-message" name="message" rows="5" placeholder="Vertel kort waar je aan denkt of hoe we kunnen samenwerken..." required></textarea>
 
+                            <!-- Verzenden-knop; contact.js zet deze tijdens het versturen op disabled -->
                             <button class="button btn" type="submit" id="contact-submit">Bericht Verzenden</button>
 
+                            <!-- Statusregel onder de knop voor laad- en foutmeldingen -->
                             <p class="form-note" id="form-status" role="status" aria-live="polite">
                                 Wordt direct verstuurd via Formspree.
                             </p>
@@ -127,6 +145,7 @@
         </section>
     </main>
 
+    <!-- Footer onderaan de pagina -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <a class="brand" href="../index.html" aria-label="Rodney Mackenbach, home">
