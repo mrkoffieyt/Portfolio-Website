@@ -47,10 +47,27 @@ main {
 }
 
 .status-label span {
-    width: 0.38rem;
-    height: 0.38rem;
+    display: inline-block !important;
+    flex: 0 0 auto;
+    width: 0.48rem;
+    height: 0.48rem;
     border-radius: 50%;
-    background: var(--mc-cyan-glow);
+    background-color: #ef4444;
+    box-shadow: 0 0 6px #ef4444, 0 0 12px rgba(239, 68, 68, 0.85);
+    animation: redStatusGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes redStatusGlow {
+    0%, 100% {
+        background-color: #ef4444;
+        box-shadow: 0 0 5px #ef4444, 0 0 11px rgba(239, 68, 68, 0.75);
+        transform: scale(1);
+    }
+    50% {
+        background-color: #ff6b6b;
+        box-shadow: 0 0 8px #ff5252, 0 0 18px rgba(239, 68, 68, 1);
+        transform: scale(1.15);
+    }
 }
 
 .hero-tagline {
