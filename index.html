@@ -18,8 +18,9 @@ Info: Leeftijd 20, Geslacht Man/Heer
     <link rel="stylesheet" href="Style's/style.css">
     <link rel="stylesheet" href="Style's/index.css">
 
-    <!-- Extern script; defer wacht tot de HTML is geladen voordat het script draait -->
+    <!-- Algemeen script en pagina-specifiek script -->
     <script src="Scripts/script.js" defer></script>
+    <script src="Scripts/index.js" defer></script>
 </head>
 <body>
     <!-- Vaste kopregel met merknaam, navigatie, themaknop en CV-link -->
@@ -39,9 +40,9 @@ Info: Leeftijd 20, Geslacht Man/Heer
                 <a href="Pages/contact.html">Contact</a>
             </nav>
 
-            <!-- Knop om licht/donker modus te schakelen (logica staat in Scripts/script.js) -->
+            <!-- Knop om licht/donker modus te schakelen -->
             <button type="button" id="theme-toggle" class="button button-outline btn theme-toggle" aria-pressed="false">
-                Licht mode
+                Light
             </button>
 
             <a class="button btn cv-link" href="Assets/CV.docx">Mijn CV <span aria-hidden="true">↗</span></a>
@@ -67,9 +68,11 @@ Info: Leeftijd 20, Geslacht Man/Heer
                     </div>
                 </div>
 
-                <!-- Profielfoto met bijschrift -->
+                <!-- Profielfoto met draaiende stippellijn-ring en bijschrift -->
                 <figure class="profile-card">
-                    <img src="Images/me.jpg" alt="Portret van Rodney Mackenbach">
+                    <div class="profile-img-container">
+                        <img src="Images/me.jpg" alt="Portret van Rodney Mackenbach">
+                    </div>
                     <span class="photo-tag">De mens achter de pixels <span aria-hidden="true"></span></span>
                     <figcaption><strong>Rodney Mackenbach</strong><span>Software Development · Oss</span></figcaption>
                 </figure>

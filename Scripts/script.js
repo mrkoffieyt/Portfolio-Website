@@ -2,10 +2,6 @@
     const THEME_KEY = "theme";
     const root = document.documentElement;
 
-    let transitionTimer = null;
-    let isTransitioning = false;
-    let isViewTransitionRunning = false;
-
     function readSavedTheme() {
         try {
             return window.localStorage.getItem(THEME_KEY);
@@ -56,8 +52,10 @@
             if (root) {
                 if (theme === "light") {
                     root.setAttribute("data-theme", "light");
+                    root.style.colorScheme = "light";
                 } else {
                     root.removeAttribute("data-theme");
+                    root.style.colorScheme = "dark";
                 }
             }
             if (persist) {
@@ -67,7 +65,6 @@
         } catch (_) {}
     }
 
-    // Direct toepassen zodra het script wordt geladen
     applyTheme(getPreferredTheme(), false);
 
     const MAIN_PAGES = [
@@ -98,122 +95,6 @@
         }
     ];
 
-    function shouldInterceptLink(link, event) {
-        try {
-            if (!link || !link.href) return false;
-            if (event.defaultPrevented || event.button !== 0) return false;
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
-            if (link.hasAttribute("download") || link.target === "_blank") return false;
-
-            const hrefAttr = link.getAttribute("href") || "";
-            if (!hrefAttr || hrefAttr.startsWith("#") || hrefAttr.startsWith("mailto:") || hrefAttr.startsWith("tel:") || hrefAttr.startsWith("javascript:")) {
-                return false;
-            }
-
-            const url = new URL(link.href, window.location.href);
-            if (url.origin && window.location.origin && url.origin !== window.location.origin) {
-                return false;
-            }
-            if (url.pathname === window.location.pathname && url.hash) {
-                return false;
-            }
-            return true;
-        } catch (_) {
-            return false;
-        }
-    }
-
-    function clearTransitionTimer() {
-        if (transitionTimer !== null) {
-            window.clearTimeout(transitionTimer);
-            transitionTimer = null;
-        }
-    }
-
-    function resetTransitionState() {
-        clearTransitionTimer();
-        isTransitioning = false;
-        if (document.body) {
-            document.body.classList.remove("page-leaving");
-        }
-    }
-
-    function navigateTo(targetUrl) {
-        clearTransitionTimer();
-        try {
-            window.location.assign(targetUrl);
-        } catch (_) {
-            window.location.href = targetUrl;
-        }
-    }
-
-    function startPageNavigation(targetUrl) {
-        if (isTransitioning || isViewTransitionRunning) return;
-        isTransitioning = true;
-        clearTransitionTimer();
-
-        applyTheme(getCurrentTheme(), true);
-
-        if (typeof document.startViewTransition === "function") {
-            isViewTransitionRunning = true;
-            try {
-                const vt = document.startViewTransition(() => {
-                    navigateTo(targetUrl);
-                });
-                if (vt && vt.finished && typeof vt.finished.finally === "function") {
-                    vt.finished.finally(() => {
-                        isViewTransitionRunning = false;
-                    });
-                } else {
-                    isViewTransitionRunning = false;
-                }
-                return;
-            } catch (_) {
-                isViewTransitionRunning = false;
-            }
-        }
-
-        if (document.body) {
-            document.body.classList.add("page-leaving");
-        }
-
-        transitionTimer = window.setTimeout(() => {
-            navigateTo(targetUrl);
-        }, 150);
-    }
-
-    function initPageTransitions() {
-        try {
-            resetTransitionState();
-
-            document.addEventListener("click", (event) => {
-                try {
-                    const targetEl = event.target && event.target.closest ? event.target.closest("a[href]") : null;
-                    if (!shouldInterceptLink(targetEl, event)) return;
-
-                    event.preventDefault();
-
-                    if (isTransitioning || isViewTransitionRunning) {
-                        return;
-                    }
-
-                    startPageNavigation(targetEl.href);
-                } catch (_) {
-                    resetTransitionState();
-                }
-            });
-
-            window.addEventListener("pageshow", () => {
-                applyTheme(getPreferredTheme(), false);
-                resetTransitionState();
-            });
-
-            window.addEventListener("pagehide", () => {
-                clearTransitionTimer();
-            });
-        } catch (_) {}
-    }
-
     function initThemeToggle() {
         try {
             updateToggleLabels(getCurrentTheme());
@@ -226,6 +107,11 @@
                     applyTheme(current === "light" ? "dark" : "light", true);
                 } catch (_) {}
             });
+
+            window.addEventListener("pageshow", () => {
+                applyTheme(getPreferredTheme(), false);
+                syncMobileFloatingNav();
+            });
         } catch (_) {}
     }
 
@@ -236,48 +122,76 @@
         return inPagesFolder ? targetFile : `Pages/${targetFile}`;
     }
 
+    function detectCurrentFile(pathname) {
+        const pathParts = pathname.split("/").filter(Boolean);
+        if (pathParts.length === 0) return "index.html";
+        const last = decodeURIComponent(pathParts[pathParts.length - 1] || "");
+        if (!last || last.toLowerCase() === "pages") return "index.html";
+        if (!last.includes(".")) return `${last}.html`;
+        return last;
+    }
+
+    function syncMobileFloatingNav() {
+        try {
+            const nav = document.querySelector(".mobile-floating-nav");
+            if (!nav) return;
+
+            const isMobile = window.matchMedia
+                ? window.matchMedia("(max-width: 47.99rem)").matches
+                : window.innerWidth < 768;
+
+            if (isMobile) {
+                nav.style.setProperty("display", "flex", "important");
+                nav.style.setProperty("visibility", "visible", "important");
+                nav.style.setProperty("opacity", "1", "important");
+            } else {
+                nav.style.setProperty("display", "none", "important");
+            }
+        } catch (_) {}
+    }
+
     function initMobileFloatingNav() {
         try {
-            if (!document.body || document.querySelector(".mobile-floating-nav")) return;
+            if (!document.body) return;
 
             const pathname = (window.location && window.location.pathname) || "";
             const pathParts = pathname.split("/").filter(Boolean);
-            const rawFile = pathParts.length > 0 ? pathParts[pathParts.length - 1] : "index.html";
-            const currentFile = decodeURIComponent(rawFile || "index.html");
+            const currentFile = detectCurrentFile(pathname);
             const inPagesFolder = pathParts.some((part) => decodeURIComponent(part).toLowerCase() === "pages");
 
-            if (!MAIN_PAGES.some((page) => page.file.toLowerCase() === currentFile.toLowerCase())) {
-                return;
+            let nav = document.querySelector(".mobile-floating-nav");
+            if (!nav) {
+                nav = document.createElement("nav");
+                nav.className = "mobile-floating-nav";
+                nav.setAttribute("aria-label", "Snelle navigatie naar hoofdpagina's");
+
+                MAIN_PAGES.forEach((page) => {
+                    const link = document.createElement("a");
+                    link.className = "mobile-floating-btn";
+                    link.href = resolvePageHref(page.file, inPagesFolder);
+                    link.innerHTML = page.icon;
+                    link.title = page.label;
+                    link.setAttribute("aria-label", page.label);
+
+                    if (currentFile.toLowerCase() === page.file.toLowerCase()) {
+                        link.classList.add("active");
+                        link.setAttribute("aria-current", "page");
+                    }
+
+                    nav.appendChild(link);
+                });
+
+                document.body.appendChild(nav);
             }
 
-            const nav = document.createElement("nav");
-            nav.className = "mobile-floating-nav";
-            nav.setAttribute("aria-label", "Snelle navigatie naar hoofdpagina's");
-
-            MAIN_PAGES.forEach((page) => {
-                const link = document.createElement("a");
-                link.className = "mobile-floating-btn";
-                link.href = resolvePageHref(page.file, inPagesFolder);
-                link.innerHTML = page.icon;
-                link.title = page.label;
-                link.setAttribute("aria-label", page.label);
-
-                if (currentFile.toLowerCase() === page.file.toLowerCase()) {
-                    link.classList.add("active");
-                    link.setAttribute("aria-current", "page");
-                }
-
-                nav.appendChild(link);
-            });
-
-            document.body.appendChild(nav);
+            syncMobileFloatingNav();
+            window.addEventListener("resize", syncMobileFloatingNav, { passive: true });
         } catch (_) {}
     }
 
     function onReady() {
         initThemeToggle();
         initMobileFloatingNav();
-        initPageTransitions();
     }
 
     if (document.readyState === "loading") {

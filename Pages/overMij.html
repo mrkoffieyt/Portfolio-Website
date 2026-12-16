@@ -12,8 +12,9 @@
     <link rel="stylesheet" href="../Style's/style.css">
     <link rel="stylesheet" href="../Style's/overMij.css">
 
-    <!-- Extern script voor thema en interactie -->
+    <!-- Algemeen script en pagina-specifiek script -->
     <script src="../Scripts/script.js" defer></script>
+    <script src="../Scripts/overMij.js" defer></script>
 </head>
 <body>
     <!-- Navigatiebalk; ../index.html verwijst terug naar de startpagina -->
@@ -34,7 +35,7 @@
 
             <!-- Knop om licht/donker modus te schakelen -->
             <button type="button" id="theme-toggle" class="button button-outline btn theme-toggle" aria-pressed="false">
-                Licht mode
+                Light
             </button>
 
             <a class="button button-outline btn cv-link" href="../Assets/CV.docx">Mijn CV <span aria-hidden="true">↗</span></a>
@@ -50,7 +51,9 @@
                 <div class="row g-4 align-items-center about-intro-row">
                     <div class="col-md-5">
                         <figure class="about-photo-card">
-                            <img src="../Images/me.jpg" alt="Portret van Rodney Mackenbach">
+                            <div class="profile-img-container">
+                                <img src="../Images/me.jpg" alt="Portret van Rodney Mackenbach">
+                            </div>
                             <figcaption><strong>Rodney Mackenbach</strong><span>19 jaar&nbsp; / &nbsp;Oss&nbsp; / &nbsp;Software Development</span></figcaption>
                         </figure>
                     </div>
