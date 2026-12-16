@@ -18,11 +18,12 @@
     --text-main: #f3f7fc;
     --text-soft: #a7b8cc;
 
-    --mc-cyan: #388a90;
+    --mc-cyan: #149690;
     --mc-cyan-bright: #46b3ba;
     --mc-cyan-glow: #6ce5ee;
     --mc-cyan-soft: rgba(70, 179, 186, 0.18);
     --btn-text: #061318;
+    --mark-text: #07191c;
 
     --end-glow-a: rgba(56, 189, 248, 0.24);
     --end-glow-b: rgba(124, 58, 237, 0.26);
@@ -61,13 +62,13 @@
     --text-main: #102033;
     --text-soft: #485b70;
 
-    --mc-cyan: #2a7b82;
+    --mc-cyan: #149690;
     --mc-cyan-bright: #379aa1;
     --mc-cyan-glow: #1f6b73;
     --mc-cyan-soft: rgba(42, 123, 130, 0.12);
     --btn-text: #ffffff;
+    --mark-text: #07191c;
 
-    /* Minecraft End gloed speciaal afgestemd op light mode */
     --end-glow-a: rgba(56, 189, 248, 0.22);
     --end-glow-b: rgba(139, 92, 246, 0.20);
     --end-glow-c: rgba(55, 154, 161, 0.20);
@@ -116,23 +117,19 @@ body {
 }
 
 body.page-leaving {
-    opacity: 0.12;
-    background-color: var(--bg-void);
-    transform: scale(0.985) translateY(-6px);
-    transition: opacity 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
 }
 
-@media (max-width: 47.99rem) {
-    body {
-        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.page-leaving {
-        opacity: 0.25;
-        background-color: var(--bg-void);
-        transform: translateY(-4px);
-        transition: opacity 120ms ease, transform 140ms ease;
-    }
+body.page-leaving::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: var(--bg-void);
+    opacity: 1;
+    filter: none;
+    animation: none;
+    transition: opacity 140ms ease;
 }
 
 body > main {
@@ -182,43 +179,39 @@ body::after {
     50%      { opacity: 0.78; transform: scale(1.04); }
 }
 
-/* View Transitions API voor vloeiende pagina-overgang zonder donkere flikker */
+/* View Transitions API */
 @view-transition {
     navigation: auto;
 }
 
 ::view-transition-group(root) {
-    animation-duration: 200ms;
+    animation-duration: 180ms;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::view-transition-old(root) {
-    animation: pageMorphOut 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageFadeOut 150ms ease-out both;
 }
 
 ::view-transition-new(root) {
-    animation: pageMorphIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageFadeIn 190ms ease-in both;
 }
 
-@keyframes pageMorphOut {
+@keyframes pageFadeOut {
     from {
         opacity: 1;
-        transform: scale(1) translateY(0);
     }
     to {
-        opacity: 0.15;
-        transform: scale(0.985) translateY(-6px);
+        opacity: 0;
     }
 }
 
-@keyframes pageMorphIn {
+@keyframes pageFadeIn {
     from {
-        opacity: 0.15;
-        transform: scale(1.012) translateY(6px);
+        opacity: 0;
     }
     to {
         opacity: 1;
-        transform: scale(1) translateY(0);
     }
 }
 
@@ -294,7 +287,7 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
-a span[aria-hidden="true"],
+a span[aria-hidden="true"]:not(.brand-mark),
 button span[aria-hidden="true"],
 .arrow-icon,
 .link-arrow {
@@ -311,7 +304,7 @@ button span[aria-hidden="true"],
     text-underline-offset: 0.25em;
 }
 
-/* Primaire / CV-knop styling (hoog genoeg in specificiteit om Bootstrap .btn te overklassen) */
+/* Primaire / CV-knop styling */
 :is(.button, .cv-link) {
     display: inline-flex;
     flex: 0 0 auto;
@@ -366,7 +359,6 @@ button span[aria-hidden="true"],
     box-shadow: none;
 }
 
-/* CV-knop specifiek op cyaan accent houden (ook wanneer .button-outline is meegegeven) */
 header .cv-link,
 :is(.button, .cv-link).cv-link {
     border-color: var(--mc-cyan-bright);
@@ -431,7 +423,7 @@ header .cv-link:hover,
     border-color: var(--border-glow);
 }
 
-/* Header, cyaan logo-badge (Mr Koffie YT) en merknaam */
+/* Header & merknaam met cyan RM-blokje links voor de naam */
 .site-header {
     position: relative;
     z-index: 20;
@@ -446,15 +438,9 @@ header .cv-link:hover,
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.45rem;
+    gap: 0.4rem;
     min-height: 3.9rem;
     padding-block: 0.55rem;
-}
-
-.brand,
-.brand * {
-    opacity: 1 !important;
-    visibility: visible !important;
 }
 
 .brand {
@@ -466,45 +452,38 @@ header .cv-link:hover,
     font-size: 0.85rem;
     font-weight: 750;
     color: var(--text-main);
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 .brand-mark {
-    display: inline-flex !important;
+    display: inline-grid !important;
     flex: 0 0 auto !important;
-    align-items: center;
-    justify-content: center;
-    gap: 0.22rem;
-    width: auto;
-    min-width: 3.25rem;
-    height: 2.15rem;
-    padding-inline: 0.5rem;
-    border: 1px solid var(--border-glow);
-    border-radius: 0.6rem;
-    background: linear-gradient(135deg, var(--mc-cyan-bright), var(--mc-cyan));
-    color: #ffffff;
-    font-size: 0.72rem;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    min-width: 2.1rem;
+    min-height: 2.1rem;
+    border-radius: 0.65rem;
+    background: var(--mc-cyan);
+    color: var(--mark-text);
+    font-size: 0.78rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     line-height: 1;
-    white-space: nowrap;
-    box-shadow: 0 0 14px var(--mc-cyan-soft);
-}
-
-.brand-mark svg {
-    width: 0.95rem;
-    height: 0.95rem;
-    flex: 0 0 auto;
-    stroke: currentColor;
-    fill: none;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 .brand-name {
     display: inline-block !important;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 750;
     letter-spacing: -0.025em;
     white-space: nowrap;
     color: var(--text-main);
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 .site-nav {
@@ -622,16 +601,12 @@ header .cv-link:hover,
     }
 
     .brand-mark {
-        min-width: 3.9rem;
-        height: 2.75rem;
-        padding-inline: 0.65rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        min-width: 2.5rem;
+        min-height: 2.5rem;
         border-radius: 0.75rem;
-        font-size: 0.84rem;
-    }
-
-    .brand-mark svg {
-        width: 1.15rem;
-        height: 1.15rem;
+        font-size: 0.9rem;
     }
 
     .brand-name {
