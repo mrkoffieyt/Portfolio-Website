@@ -1,152 +1,225 @@
-/* Dark mode: mobile-first basis */
+/* ==========================================================================
+   ALGEMENE PORTFOLIO STYLESHEET (MOBILE-FIRST)
+   ========================================================================== */
+
 :root {
     color-scheme: dark;
+
     --bg-void: #050811;
     --bg-header-top: rgba(24, 39, 61, 0.92);
     --bg-header-bottom: rgba(17, 29, 47, 0.88);
     --surface-card: rgba(13, 21, 36, 0.84);
     --surface-card-hover: rgba(17, 28, 48, 0.94);
     --surface-elevated: rgba(20, 33, 54, 0.9);
+    --bubble-bg: rgba(10, 18, 30, 0.9);
+
     --border-subtle: rgba(56, 138, 144, 0.28);
     --border-glow: rgba(70, 179, 186, 0.72);
     --text-main: #f3f7fc;
     --text-soft: #a7b8cc;
+
     --mc-cyan: #388a90;
     --mc-cyan-bright: #46b3ba;
     --mc-cyan-glow: #6ce5ee;
     --mc-cyan-soft: rgba(70, 179, 186, 0.18);
     --btn-text: #061318;
-    --end-purple: rgba(124, 58, 237, 0.24);
-    --end-cyan: rgba(56, 189, 248, 0.2);
-    --ink: #f3f7fc;
+
+    --end-glow-a: rgba(56, 189, 248, 0.24);
+    --end-glow-b: rgba(124, 58, 237, 0.26);
+    --end-glow-c: rgba(70, 179, 186, 0.22);
+    --end-flash-a: rgba(78, 180, 188, 0.25);
+    --end-flash-b: rgba(139, 92, 246, 0.26);
+    --end-layer-opacity: 1;
+
+    /* Aliassen voor project-stylesheets */
+    --ink: var(--text-main);
     --navy: #071322;
     --navy-soft: #0e2238;
-    --teal: #388a90;
-    --teal-dark: #46b3ba;
-    --mint: rgba(70, 179, 186, 0.18);
-    --paper: #050811;
+    --teal: var(--mc-cyan);
+    --teal-dark: var(--mc-cyan-bright);
+    --mint: var(--mc-cyan-soft);
+    --paper: var(--bg-void);
     --white: #0d1624;
-    --muted: #a7b8cc;
-    --line: rgba(56, 138, 144, 0.28);
+    --muted: var(--text-soft);
+    --line: var(--border-subtle);
     --shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
-    --bubble-bg: rgba(10, 18, 30, 0.9);
 }
 
-/* Light mode */
 :root[data-theme="light"] {
     color-scheme: light;
+
     --bg-void: #f5f7fa;
     --bg-header-top: rgba(255, 255, 255, 0.96);
     --bg-header-bottom: rgba(255, 255, 255, 0.94);
     --surface-card: #ffffff;
     --surface-card-hover: #f8fafc;
     --surface-elevated: #ffffff;
+    --bubble-bg: rgba(255, 255, 255, 0.94);
+
     --border-subtle: #d6dee8;
     --border-glow: #2a7b82;
     --text-main: #102033;
     --text-soft: #485b70;
+
     --mc-cyan: #2a7b82;
     --mc-cyan-bright: #379aa1;
-    --mc-cyan-glow: #1b5f66;
+    --mc-cyan-glow: #1f6b73;
     --mc-cyan-soft: rgba(42, 123, 130, 0.12);
     --btn-text: #ffffff;
-    --end-purple: rgba(56, 138, 144, 0.06);
-    --end-cyan: rgba(56, 138, 144, 0.08);
-    --ink: #102033;
+
+    /* Minecraft End gloed speciaal afgestemd op light mode */
+    --end-glow-a: rgba(56, 189, 248, 0.22);
+    --end-glow-b: rgba(139, 92, 246, 0.20);
+    --end-glow-c: rgba(55, 154, 161, 0.20);
+    --end-flash-a: rgba(56, 189, 248, 0.24);
+    --end-flash-b: rgba(167, 139, 250, 0.22);
+    --end-layer-opacity: 0.95;
+
+    --ink: var(--text-main);
     --navy: #102033;
     --navy-soft: #eef3f8;
-    --teal: #2a7b82;
-    --teal-dark: #1f5f65;
-    --mint: rgba(42, 123, 130, 0.12);
-    --paper: #f5f7fa;
+    --teal: var(--mc-cyan);
+    --teal-dark: var(--mc-cyan-bright);
+    --mint: var(--mc-cyan-soft);
+    --paper: var(--bg-void);
     --white: #ffffff;
     --muted: #5a6d82;
-    --line: #d6dee8;
+    --line: var(--border-subtle);
     --shadow: 0 10px 26px rgba(16, 32, 51, 0.08);
-    --bubble-bg: rgba(255, 255, 255, 0.94);
 }
 
-:root[data-theme="light"] body::before,
-:root[data-theme="light"] body::after {
-    opacity: 0.25;
-}
-
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    background-color: var(--bg-void);
 }
 
-/* Verberg pijltjes in knoppen en links op zowel mobiel als desktop */
-.button span[aria-hidden="true"],
-.cv-link span[aria-hidden="true"],
-a span[aria-hidden="true"],
-button span[aria-hidden="true"],
-.arrow-icon,
-.link-arrow {
-    display: none !important;
-}
-
-/* Mobile-first: footer sluit aan op de bodem, main krijgt ruimte voor de zwevende knoppen onderaan */
 body {
     position: relative;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     margin: 0;
-    padding-bottom: 0;
     overflow-x: hidden;
-    background: var(--bg-void);
-    color: var(--ink);
+    background-color: var(--bg-void);
+    color: var(--text-main);
     font-family: Inter, "Segoe UI", Arial, sans-serif;
     font-size: 0.96rem;
     line-height: 1.55;
+    transform-origin: 50% 35%;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.page-leaving {
+    opacity: 0.12;
+    background-color: var(--bg-void);
+    transform: scale(0.985) translateY(-6px);
+    transition: opacity 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 47.99rem) {
+    body {
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.page-leaving {
+        opacity: 0.25;
+        background-color: var(--bg-void);
+        transform: translateY(-4px);
+        transition: opacity 120ms ease, transform 140ms ease;
+    }
 }
 
 body > main {
+    position: relative;
+    z-index: 1;
     flex: 1 0 auto;
     padding-bottom: 5rem;
 }
 
+/* Minecraft End achtergrondgloed (dark & light mode) */
 body::before,
 body::after {
     content: "";
     position: fixed;
     inset: -20%;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
+    opacity: var(--end-layer-opacity);
 }
 
 body::before {
     background:
-        radial-gradient(circle at 22% 28%, var(--end-cyan) 0%, transparent 42%),
-        radial-gradient(circle at 78% 65%, var(--end-purple) 0%, transparent 46%),
-        radial-gradient(circle at 50% 85%, rgba(56, 138, 144, 0.18) 0%, transparent 50%);
+        radial-gradient(circle at 22% 28%, var(--end-glow-a) 0%, transparent 44%),
+        radial-gradient(circle at 78% 65%, var(--end-glow-b) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, var(--end-glow-c) 0%, transparent 52%);
     filter: blur(36px);
     animation: endDrift 16s ease-in-out infinite alternate;
 }
 
 body::after {
     background:
-        radial-gradient(circle at 68% 24%, rgba(78, 180, 188, 0.2) 0%, transparent 32%),
-        radial-gradient(circle at 30% 72%, rgba(139, 92, 246, 0.22) 0%, transparent 36%);
+        radial-gradient(circle at 68% 24%, var(--end-flash-a) 0%, transparent 34%),
+        radial-gradient(circle at 30% 72%, var(--end-flash-b) 0%, transparent 38%);
     filter: blur(28px);
-    animation: endFlash 9s ease-in-out infinite;
+    opacity: 0.65;
+    animation: endFlash 10s ease-in-out infinite;
 }
 
 @keyframes endDrift {
-    0% { transform: translate3d(-3%, -2%, 0) scale(1); }
-    50% { transform: translate3d(3%, 2%, 0) scale(1.06); }
+    0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+    50%  { transform: translate3d(3%, 2%, 0) scale(1.06); }
     100% { transform: translate3d(-2%, 4%, 0) scale(1.02); }
 }
 
 @keyframes endFlash {
-    0%, 100% { opacity: 0.25; transform: scale(0.96); }
-    42% { opacity: 0.45; }
-    50% { opacity: 0.9; transform: scale(1.08); }
-    58% { opacity: 0.35; }
+    0%, 100% { opacity: 0.55; transform: scale(0.98); }
+    50%      { opacity: 0.78; transform: scale(1.04); }
+}
+
+/* View Transitions API voor vloeiende pagina-overgang zonder donkere flikker */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(root) {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+    animation: pageMorphOut 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: pageMorphIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageMorphOut {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0.15;
+        transform: scale(0.985) translateY(-6px);
+    }
+}
+
+@keyframes pageMorphIn {
+    from {
+        opacity: 0.15;
+        transform: scale(1.012) translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 img,
@@ -155,201 +228,19 @@ video {
     max-width: 100%;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-    outline: 3px solid var(--mc-cyan-glow);
-    outline-offset: 3px;
-}
-
 .container {
     width: min(100% - 1.5rem, 76rem);
     margin-inline: auto;
 }
 
-/* Header & navigatie (mobile-first: logo + naam + compacte dark/light & CV knoppen) */
-header.site-header,
-.site-header {
-    position: relative;
-    z-index: 2;
-    background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-subtle);
-    color: var(--text-main);
-}
-
-.header-inner {
-    display: flex;
-    flex-wrap: nowrap;
-    min-height: 3.9rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.35rem;
-    padding-block: 0.55rem;
-}
-
-.brand,
-a.brand,
-.site-header .brand,
-.site-footer .brand {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 0.45rem;
-    flex: 1 1 auto;
-    min-width: 0;
-    width: fit-content;
-    visibility: visible !important;
-    opacity: 1 !important;
-    color: var(--text-main);
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.brand-mark,
-.site-header .brand-mark,
-.site-footer .brand-mark {
-    display: grid !important;
-    flex: 0 0 auto;
-    width: 2rem;
-    height: 2rem;
-    aspect-ratio: 1;
-    place-items: center;
-    overflow: hidden;
-    visibility: visible !important;
-    opacity: 1 !important;
-    border: 1px solid var(--border-glow);
-    border-radius: 0.6rem;
-    background: linear-gradient(135deg, var(--mc-cyan-bright), var(--mc-cyan));
-    color: #ffffff;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    box-shadow: 0 0 14px var(--mc-cyan-soft);
-}
-
-.brand-mark img,
-.brand-mark svg,
-.brand > img,
-.brand > svg {
-    display: block !important;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-.brand-name {
-    display: inline-block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
-}
-
-/* Bovenste nav-balk verbergen op mobiel; navigatie zit via de zwevende knoppen onderaan */
-.site-nav {
-    display: none;
-}
-
-/* Mobile-first Dark / Light mode knop (compact zodat de naam volledig zichtbaar blijft) */
-.theme-toggle.button,
-.theme-toggle.button.btn,
-.theme-toggle.button-outline,
-.theme-toggle.button-outline.btn,
-button.theme-toggle {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 0.3rem;
-    min-height: 1.95rem;
-    padding: 0.22rem 0.5rem 0.22rem 0.28rem;
-    border: 1px solid rgba(108, 229, 238, 0.26);
-    border-radius: 0.5rem;
-    background: rgba(15, 29, 44, 0.92);
-    color: var(--text-main);
-    font-family: inherit;
-    font-size: 0.68rem;
-    font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-    transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
-    --bs-btn-bg: rgba(15, 29, 44, 0.92);
-    --bs-btn-border-color: rgba(108, 229, 238, 0.26);
-    --bs-btn-color: var(--text-main);
-    --bs-btn-hover-bg: rgba(20, 38, 58, 0.96);
-    --bs-btn-hover-border-color: var(--border-glow);
-    --bs-btn-hover-color: var(--text-main);
-}
-
-:root[data-theme="light"] .theme-toggle.button,
-:root[data-theme="light"] .theme-toggle.button.btn,
-:root[data-theme="light"] .theme-toggle.button-outline,
-:root[data-theme="light"] .theme-toggle.button-outline.btn,
-:root[data-theme="light"] button.theme-toggle {
-    background: #eef4f8;
-    border-color: var(--border-subtle);
-    color: var(--text-main);
-    box-shadow: 0 6px 16px rgba(16, 32, 51, 0.08);
-    --bs-btn-bg: #eef4f8;
-    --bs-btn-border-color: var(--border-subtle);
-    --bs-btn-color: var(--text-main);
-    --bs-btn-hover-bg: #e3edf4;
-    --bs-btn-hover-border-color: var(--border-glow);
-    --bs-btn-hover-color: var(--text-main);
-}
-
-.theme-toggle::before {
-    content: "☀";
-    display: grid;
-    place-items: center;
-    width: 1.2rem;
-    height: 1.2rem;
-    border-radius: 50%;
-    background: var(--mc-cyan-bright);
-    color: var(--btn-text);
-    font-size: 0.68rem;
-    line-height: 1;
-}
-
-:root[data-theme="light"] .theme-toggle::before {
-    content: "☾";
-}
-
-.theme-toggle:hover {
-    transform: translateY(-1px);
-    border-color: var(--border-glow);
-}
-
-/* Basistypografie */
-h1,
-h2,
-h3,
-p {
+h1, h2, h3, p {
     margin-top: 0;
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
     color: var(--text-main);
     font-weight: 750;
     letter-spacing: -0.055em;
-    overflow-wrap: normal;
 }
 
 h1 {
@@ -390,20 +281,44 @@ p {
     color: var(--muted);
 }
 
-/* CV-knop en primaire knoppen op ALLE pagina's (mobile-first & desktop, dark & light) */
-.button,
-.button.btn,
-.cv-link,
-a.cv-link,
-button.cv-link,
-.site-header .cv-link,
-.site-header a.cv-link {
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--mc-cyan-glow);
+    outline-offset: 3px;
+}
+
+a span[aria-hidden="true"],
+button span[aria-hidden="true"],
+.arrow-icon,
+.link-arrow {
+    display: none !important;
+}
+
+.text-link {
+    color: var(--mc-cyan-glow);
+    font-size: 0.92rem;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: var(--mc-cyan);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+}
+
+/* Primaire / CV-knop styling (hoog genoeg in specificiteit om Bootstrap .btn te overklassen) */
+:is(.button, .cv-link) {
     display: inline-flex;
     flex: 0 0 auto;
-    min-height: 1.95rem;
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
+    min-height: 1.95rem;
     padding: 0.38rem 0.62rem;
     border: 1px solid var(--mc-cyan-bright);
     border-radius: 0.5rem;
@@ -414,29 +329,19 @@ button.cv-link,
     font-size: 0.68rem;
     font-weight: 700;
     line-height: 1.15;
-    text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     box-shadow: 0 0 18px rgba(70, 179, 186, 0.34);
     transition: background-color 140ms ease, transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
-    --bs-btn-border-color: var(--mc-cyan-bright);
     --bs-btn-bg: var(--mc-cyan-bright);
+    --bs-btn-border-color: var(--mc-cyan-bright);
     --bs-btn-color: var(--btn-text);
     --bs-btn-hover-bg: var(--mc-cyan-glow);
     --bs-btn-hover-border-color: var(--mc-cyan-glow);
     --bs-btn-hover-color: var(--btn-text);
-    --bs-btn-active-bg: var(--mc-cyan-glow);
-    --bs-btn-active-border-color: var(--mc-cyan-glow);
-    --bs-btn-active-color: var(--btn-text);
 }
 
-.button:hover,
-.button.btn:hover,
-.cv-link:hover,
-a.cv-link:hover,
-button.cv-link:hover,
-.site-header .cv-link:hover,
-.site-header a.cv-link:hover {
+:is(.button, .cv-link):hover {
     transform: translateY(-1px);
     border-color: var(--mc-cyan-glow);
     background-color: var(--mc-cyan-glow);
@@ -444,20 +349,38 @@ button.cv-link:hover,
     box-shadow: 0 0 26px rgba(108, 229, 238, 0.45);
 }
 
-.button-outline,
-.button-outline.btn {
+:is(.button, .cv-link).button-outline {
     border-color: var(--border-glow);
     background-color: var(--surface-card);
     color: var(--text-main);
     box-shadow: none;
+    --bs-btn-bg: var(--surface-card);
+    --bs-btn-border-color: var(--border-glow);
+    --bs-btn-color: var(--text-main);
 }
 
-.button-outline:hover,
-.button-outline.btn:hover {
+:is(.button, .cv-link).button-outline:hover {
     border-color: var(--mc-cyan-bright);
     background-color: var(--mc-cyan-soft);
     color: var(--text-main);
     box-shadow: none;
+}
+
+/* CV-knop specifiek op cyaan accent houden (ook wanneer .button-outline is meegegeven) */
+header .cv-link,
+:is(.button, .cv-link).cv-link {
+    border-color: var(--mc-cyan-bright);
+    background-color: var(--mc-cyan-bright);
+    color: var(--btn-text);
+    box-shadow: 0 0 18px rgba(70, 179, 186, 0.34);
+}
+
+header .cv-link:hover,
+:is(.button, .cv-link).cv-link:hover {
+    border-color: var(--mc-cyan-glow);
+    background-color: var(--mc-cyan-glow);
+    color: var(--btn-text);
+    box-shadow: 0 0 26px rgba(108, 229, 238, 0.45);
 }
 
 .button-light {
@@ -466,21 +389,129 @@ button.cv-link:hover,
     color: var(--btn-text);
 }
 
-.button-light:hover {
-    background-color: var(--mc-cyan-glow);
+.theme-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.95rem;
+    padding: 0.22rem 0.5rem 0.22rem 0.28rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.5rem;
+    background: var(--surface-elevated);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.theme-toggle::before {
+    content: "☀";
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var(--mc-cyan-bright);
     color: var(--btn-text);
+    font-size: 0.68rem;
+    line-height: 1;
 }
 
-.text-link {
-    color: var(--mc-cyan-glow);
-    font-size: 0.92rem;
+:root[data-theme="light"] .theme-toggle::before {
+    content: "☾";
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-glow);
+}
+
+/* Header, cyaan logo-badge (Mr Koffie YT) en merknaam */
+.site-header {
+    position: relative;
+    z-index: 20;
+    background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    min-height: 3.9rem;
+    padding-block: 0.55rem;
+}
+
+.brand,
+.brand * {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.brand {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: fit-content;
+    font-size: 0.85rem;
+    font-weight: 750;
+    color: var(--text-main);
+}
+
+.brand-mark {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    width: auto;
+    min-width: 3.25rem;
+    height: 2.15rem;
+    padding-inline: 0.5rem;
+    border: 1px solid var(--border-glow);
+    border-radius: 0.6rem;
+    background: linear-gradient(135deg, var(--mc-cyan-bright), var(--mc-cyan));
+    color: #ffffff;
+    font-size: 0.72rem;
     font-weight: 800;
-    text-decoration-color: var(--mc-cyan);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.25em;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 0 14px var(--mc-cyan-soft);
 }
 
-/* Zwevende ronde icoon-knoppen midden onderin op mobiel (alleen de 5 hoofdpagina's) */
+.brand-mark svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: 0 0 auto;
+    stroke: currentColor;
+    fill: none;
+}
+
+.brand-name {
+    display: inline-block !important;
+    font-size: 0.86rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+    color: var(--text-main);
+}
+
+.site-nav {
+    display: none;
+}
+
+/* Zwevende mobiele navigatiebalk */
 .mobile-floating-nav {
     position: fixed;
     left: 50%;
@@ -496,7 +527,7 @@ button.cv-link:hover,
     background: var(--bubble-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 18px var(--mc-cyan-soft);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 18px var(--mc-cyan-soft);
     transform: translateX(-50%);
 }
 
@@ -509,13 +540,11 @@ button.cv-link:hover,
     border-radius: 50%;
     background: var(--mc-cyan-soft);
     color: var(--mc-cyan-glow);
-    text-decoration: none;
     animation: mobileBubbleFloat 3.6s ease-in-out infinite;
     transition: transform 150ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .mobile-floating-btn svg {
-    display: block;
     width: 1.15rem;
     height: 1.15rem;
 }
@@ -536,11 +565,13 @@ button.cv-link:hover,
 
 @keyframes mobileBubbleFloat {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+    50%      { transform: translateY(-4px); }
 }
 
-/* Footer (sluit onderaan aan op het scherm) */
+/* Footer */
 .site-footer {
+    position: relative;
+    z-index: 1;
     flex-shrink: 0;
     margin-top: auto;
     padding-block: 1.1rem;
@@ -554,11 +585,9 @@ button.cv-link:hover,
 .footer-inner {
     display: flex;
     flex-wrap: wrap;
-    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 0;
     font-size: 0.68rem;
 }
 
@@ -566,21 +595,12 @@ button.cv-link:hover,
     margin: 0;
 }
 
-.footer-inner .brand {
-    flex: 0 0 auto;
-    margin-right: 0;
-    color: var(--text-main);
-}
-
-.footer-inner a {
-    width: fit-content;
+.footer-inner a:not(.brand) {
     color: var(--mc-cyan-glow);
-    font-size: inherit;
     font-weight: 700;
-    text-decoration: none;
 }
 
-/* Opschalen vanaf 48rem (tablet/desktop) */
+/* Desktop / tablet (vanaf 48rem) */
 @media (min-width: 48rem) {
     body > main {
         padding-bottom: 0;
@@ -591,76 +611,56 @@ button.cv-link:hover,
     }
 
     .header-inner {
-        flex-wrap: nowrap;
         gap: 1rem;
         padding-block: 0.65rem;
     }
 
-    .brand,
-    a.brand,
-    .site-header .brand,
-    .site-footer .brand {
+    .brand {
         flex: 0 0 auto;
-        margin-right: 0;
         gap: 0.75rem;
         font-size: 0.98rem;
     }
 
-    .brand-mark,
-    .site-header .brand-mark,
-    .site-footer .brand-mark {
-        width: 2.75rem;
+    .brand-mark {
+        min-width: 3.9rem;
         height: 2.75rem;
+        padding-inline: 0.65rem;
         border-radius: 0.75rem;
-        font-size: 0.88rem;
+        font-size: 0.84rem;
+    }
+
+    .brand-mark svg {
+        width: 1.15rem;
+        height: 1.15rem;
     }
 
     .brand-name {
         font-size: 1.25rem;
-        overflow: visible;
-        text-overflow: clip;
     }
 
     .site-nav {
         display: flex;
-        order: 0;
         flex: 1 1 auto;
         flex-wrap: wrap;
         justify-content: center;
         gap: 0.25rem;
-        margin: 0;
-        overflow-x: visible;
-        padding-bottom: 0;
     }
 
-    .site-nav a,
-    .site-nav a:link,
-    .site-nav a:visited,
-    .site-nav a:hover,
-    .site-nav a:focus,
-    .site-nav a:active {
+    .site-nav a {
         padding: 0.42rem 0.65rem;
         border-radius: 0.4rem;
         font-size: 0.76rem;
-        text-decoration: none !important;
-        text-decoration-line: none !important;
-        border-bottom: 0;
     }
 
     .site-nav a[aria-current="page"],
     .site-nav a.active {
-        background-color: var(--mc-cyan-soft) !important;
-        color: var(--mc-cyan-glow) !important;
         border: 1px solid var(--border-glow);
+        background-color: var(--mc-cyan-soft);
+        color: var(--mc-cyan-glow);
         box-shadow: 0 0 14px var(--mc-cyan-soft);
-        text-decoration: none !important;
     }
 
-    .theme-toggle.button,
-    .theme-toggle.button.btn,
-    .theme-toggle.button-outline,
-    .theme-toggle.button-outline.btn,
-    button.theme-toggle {
+    .theme-toggle {
         min-height: 2.35rem;
         padding: 0.35rem 0.8rem 0.35rem 0.45rem;
         font-size: 0.76rem;
@@ -672,13 +672,7 @@ button.cv-link:hover,
         font-size: 0.78rem;
     }
 
-    .button,
-    .button.btn,
-    .cv-link,
-    a.cv-link,
-    button.cv-link,
-    .site-header .cv-link,
-    .site-header a.cv-link {
+    :is(.button, .cv-link) {
         min-height: 2.35rem;
         padding: 0.55rem 0.95rem;
         font-size: 0.78rem;
@@ -701,9 +695,13 @@ button.cv-link:hover,
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
-    *::after {
+    *::after,
+    ::view-transition-old(root),
+    ::view-transition-new(root),
+    ::view-transition-group(root) {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
-        animation: none !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }

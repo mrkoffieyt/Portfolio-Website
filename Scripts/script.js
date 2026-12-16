@@ -30,15 +30,32 @@
         }
     ];
 
+    function readSavedTheme() {
+        try {
+            return localStorage.getItem(THEME_KEY);
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function writeSavedTheme(theme) {
+        try {
+            localStorage.setItem(THEME_KEY, theme);
+        } catch (_) {}
+    }
+
     function getPreferredTheme() {
-        const saved = localStorage.getItem(THEME_KEY);
+        const saved = readSavedTheme();
         if (saved === "light" || saved === "dark") return saved;
-        return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+
+    function getCurrentTheme() {
+        return root.getAttribute("data-theme") === "light" ? "light" : "dark";
     }
 
     function updateToggleLabels(theme) {
-        const toggles = document.querySelectorAll(".theme-toggle");
-        toggles.forEach((btn) => {
+        document.querySelectorAll(".theme-toggle").forEach((btn) => {
             const nextIsLight = theme === "dark";
             btn.setAttribute("aria-pressed", String(theme === "light"));
             btn.setAttribute("aria-label", nextIsLight ? "Schakel naar light mode" : "Schakel naar dark mode");
@@ -46,23 +63,78 @@
         });
     }
 
-    function applyTheme(theme) {
+    function applyTheme(theme, persist = true) {
         if (theme === "light") {
             root.setAttribute("data-theme", "light");
         } else {
             root.removeAttribute("data-theme");
         }
-        localStorage.setItem(THEME_KEY, theme);
+        if (persist) {
+            writeSavedTheme(theme);
+        }
         updateToggleLabels(theme);
     }
 
+    applyTheme(getPreferredTheme(), false);
+
+    function shouldInterceptLink(link, event) {
+        if (!link || !link.href) return false;
+        if (event.defaultPrevented || event.button !== 0) return false;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
+        if (link.hasAttribute("download") || link.target === "_blank") return false;
+
+        const hrefAttr = link.getAttribute("href") || "";
+        if (hrefAttr.startsWith("#") || hrefAttr.startsWith("mailto:") || hrefAttr.startsWith("tel:")) {
+            return false;
+        }
+
+        try {
+            const url = new URL(link.href, window.location.href);
+            if (url.origin !== window.location.origin) return false;
+            if (url.pathname === window.location.pathname && url.hash) return false;
+            return true;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function initPageTransitions() {
+        if (document.body) {
+            document.body.classList.remove("page-leaving");
+        }
+
+        document.addEventListener("click", (event) => {
+            const link = event.target.closest("a[href]");
+            if (!shouldInterceptLink(link, event)) return;
+
+            event.preventDefault();
+            const targetUrl = link.href;
+
+            if (document.body) {
+                document.body.classList.add("page-leaving");
+            }
+
+            window.setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 160);
+        });
+
+        window.addEventListener("pageshow", () => {
+            applyTheme(getPreferredTheme(), false);
+            if (document.body) {
+                document.body.classList.remove("page-leaving");
+            }
+        });
+    }
+
     function initThemeToggle() {
-        applyTheme(getPreferredTheme());
+        updateToggleLabels(getCurrentTheme());
+
         document.addEventListener("click", (event) => {
             const toggle = event.target.closest(".theme-toggle");
             if (!toggle) return;
-            const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
-            applyTheme(current === "light" ? "dark" : "light");
+            const current = getCurrentTheme();
+            applyTheme(current === "light" ? "dark" : "light", true);
         });
     }
 
@@ -80,8 +152,7 @@
         const currentFile = pathParts[pathParts.length - 1] || "index.html";
         const inPagesFolder = pathParts.some((part) => part.toLowerCase() === "pages");
 
-        const isMainPage = MAIN_PAGES.some((page) => page.file === currentFile);
-        if (!isMainPage) return;
+        if (!MAIN_PAGES.some((page) => page.file === currentFile)) return;
 
         const nav = document.createElement("nav");
         nav.className = "mobile-floating-nav";
@@ -109,5 +180,6 @@
     document.addEventListener("DOMContentLoaded", () => {
         initThemeToggle();
         initMobileFloatingNav();
+        initPageTransitions();
     });
 })();

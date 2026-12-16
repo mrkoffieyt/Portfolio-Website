@@ -2,86 +2,13 @@ main {
     padding: 0 0 3rem;
 }
 
-.experience-layout {
-    display: grid;
-    gap: 2rem;
-}
-
-.subheading {
-    margin-bottom: 1.5rem;
-    font-size: 1.6rem;
-}
-
-.timeline {
-    position: relative;
-    margin: 0;
-    padding: 0 0 0 1.2rem;
-    border-left: 2px solid var(--line);
-    list-style: none;
-}
-
-.timeline-item {
-    position: relative;
-    padding: 0 0 1.6rem 1rem;
-}
-
-.timeline-item::before {
-    position: absolute;
-    top: 0.25rem;
-    left: -1.62rem;
-    width: 0.7rem;
-    aspect-ratio: 1;
-    border: 3px solid var(--paper);
-    border-radius: 50%;
-    background: var(--mc-cyan-glow);
-    content: "";
-}
-
-.timeline-item p {
-    margin-bottom: 0;
-    color: var(--muted);
-}
-
-.timeline-date {
-    display: inline-block;
-    margin-bottom: 0.35rem;
-    color: var(--mc-cyan-glow);
-    font-size: 0.78rem;
-    font-weight: 800;
-}
-
-.experience-aside {
-    display: grid;
-    align-content: start;
-    gap: 1rem;
-}
-
-.skill-list {
-    display: grid;
-    gap: 0.65rem;
-    margin: 0;
-    padding-left: 1.1rem;
-    color: var(--muted);
-}
-
-.skill-list li::marker {
-    color: var(--mc-cyan-glow);
-}
-
-@media (min-width: 42rem) {
-    .experience-layout {
-        grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.8fr);
-        gap: 2.5rem;
-    }
-}
-
 .experience-hero {
-    background: linear-gradient(125deg, rgba(11, 20, 34, 0.94) 0%, rgba(15, 36, 48, 0.88) 60%, rgba(10, 17, 29, 0.94) 100%);
+    background: linear-gradient(125deg, rgba(11, 20, 34, 0.68) 0%, rgba(15, 36, 48, 0.58) 60%, rgba(10, 17, 29, 0.68) 100%);
     border-bottom: 1px solid var(--border-subtle);
 }
 
 :root[data-theme="light"] .experience-hero {
-    background: linear-gradient(125deg, #ffffff 0%, #eef6f7 65%, #ffffff 100%);
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(238, 246, 247, 0.65) 65%, rgba(255, 255, 255, 0.72) 100%);
 }
 
 .experience-hero-inner {
@@ -186,8 +113,12 @@ main {
     padding-top: 0.8rem;
 }
 
-.career-list .timeline-date {
+.timeline-date {
+    display: inline-block;
     margin-bottom: 0.25rem;
+    color: var(--mc-cyan-glow);
+    font-size: 0.78rem;
+    font-weight: 800;
 }
 
 .career-list h3 {

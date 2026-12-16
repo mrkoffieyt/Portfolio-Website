@@ -3,55 +3,21 @@ main {
 }
 
 .about-hero {
-    display: grid;
-    gap: 1.5rem;
-    align-items: center;
-}
-
-.about-hero .page-intro {
-    margin-bottom: 0;
-}
-
-.about-photo {
-    width: min(100%, 22rem);
-    max-height: 27rem;
-    justify-self: center;
-    border-radius: 0.9rem;
-    border: 2px solid var(--mc-cyan);
-    object-fit: cover;
-    object-position: center 32%;
-}
-
-.about-study {
-    max-width: 57rem;
-}
-
-@media (min-width: 42rem) {
-    .about-hero {
-        grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.65fr);
-        gap: 3rem;
-    }
-
-    .about-photo {
-        width: min(100%, 20rem);
-    }
-}
-
-.about-hero {
     display: block;
-    padding-block: 2.5rem 3.2rem;
-    background: linear-gradient(125deg, rgba(11, 20, 34, 0.94) 0%, rgba(15, 36, 48, 0.88) 60%, rgba(10, 17, 29, 0.94) 100%);
+    padding-block: 2rem 2.5rem;
+    background: linear-gradient(125deg, rgba(11, 20, 34, 0.68) 0%, rgba(15, 36, 48, 0.58) 60%, rgba(10, 17, 29, 0.68) 100%);
     border-bottom: 1px solid var(--border-subtle);
 }
 
 :root[data-theme="light"] .about-hero {
-    background: linear-gradient(125deg, #ffffff 0%, #eef6f7 65%, #ffffff 100%);
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(238, 246, 247, 0.65) 65%, rgba(255, 255, 255, 0.72) 100%);
 }
 
-.about-hero h1 span,
-.experience-hero h1 span,
-.projects-hero h1 span,
-.contact-hero h1 span {
+.about-hero h1 {
+    margin-bottom: 1rem;
+}
+
+.about-hero h1 span {
     color: var(--mc-cyan-glow);
 }
 
@@ -62,7 +28,7 @@ main {
 .about-photo-card {
     position: relative;
     width: min(100%, 22rem);
-    height: 23rem;
+    height: 21rem;
     margin: 0 auto;
     padding: 0.3rem;
     overflow: hidden;
@@ -153,7 +119,7 @@ main {
 }
 
 .toolkit-section {
-    padding-block: 3.5rem 4rem;
+    padding-block: 2.5rem;
 }
 
 .toolkit-intro {
@@ -192,21 +158,10 @@ main {
     background: var(--mc-cyan-bright);
 }
 
-.skill-92 {
-    width: 92%;
-}
-
-.skill-85 {
-    width: 85%;
-}
-
-.skill-80 {
-    width: 80%;
-}
-
-.skill-78 {
-    width: 78%;
-}
+.skill-92 { width: 92%; }
+.skill-85 { width: 85%; }
+.skill-80 { width: 80%; }
+.skill-78 { width: 78%; }
 
 .offscreen-card {
     height: 100%;
@@ -250,20 +205,16 @@ main {
     font-size: 0.59rem;
 }
 
-@media (max-width: 47.99rem) {
+@media (min-width: 48rem) {
     .about-hero {
-        padding-block: 2rem;
-    }
-
-    .about-hero h1 {
-        margin-bottom: 1rem;
+        padding-block: 2.5rem 3.2rem;
     }
 
     .about-photo-card {
-        height: 21rem;
+        height: 23rem;
     }
 
     .toolkit-section {
-        padding-block: 2.5rem;
+        padding-block: 3.5rem 4rem;
     }
 }
